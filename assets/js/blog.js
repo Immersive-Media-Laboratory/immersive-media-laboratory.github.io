@@ -1,7 +1,26 @@
-/* Blog helpers shared by blog.html and post.html */
+/* Blog helpers shared by blog.html, post.html and write.html */
 const SHOW_DRAFTS = new URLSearchParams(location.search).has("drafts");
-const ALL_POSTS = (LAB.blog || []).slice().sort((a,b) => b.d.localeCompare(a.d));
-const POSTS = ALL_POSTS.filter(p => !p.draft || SHOW_DRAFTS);
+const LOAD_HINT = location.protocol === "file:" ? "Open the site through a local server (python3 -m http.server) — browsers block reading files directly." : "Check that posts/index.json exists and is valid.";
+let ALL_POSTS = [], POSTS = [];
+/* the post list lives in posts/index.json (write.html keeps it up to date); no-cache so a new post shows right away */
+async function loadPosts(){
+  const r = await fetch("posts/index.json", {cache:"no-cache"});
+  if (!r.ok) throw new Error(r.status);
+  ALL_POSTS = (await r.json()).sort((a,b) => b.d.localeCompare(a.d));
+  POSTS = ALL_POSTS.filter(p => !p.draft || SHOW_DRAFTS);
+}
+/* Markdown → sanitized HTML in `el`. Relative images and links resolve against `base` (the post's .md file). */
+function renderMarkdown(md, el, base){
+  el.innerHTML = DOMPurify.sanitize(marked.parse(md, {gfm:true}));
+  const fix = (node, attr) => {
+    const v = node.getAttribute(attr);
+    if (!v || /^([a-z]+:|\/|#)/i.test(v)) return;
+    node.setAttribute(attr, /^(assets|posts)\//.test(v) ? v : new URL(v, base).href);
+  };
+  $$("img", el).forEach(im => { fix(im, "src"); im.loading = "lazy"; });
+  $$("a[href]", el).forEach(a => { fix(a, "href"); if (a.host && a.host !== location.host){ a.target = "_blank"; a.rel = "noopener"; } });
+  $$("table", el).forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.appendChild(t); });
+}
 const CAT_STYLE = {
   "Lab Life": {bg:"linear-gradient(150deg,#d16a9c,#e59cbf 55%,#f6c9a8)", badge:"background:#fdeef5;color:#c2477f"},
   "Research": {bg:"linear-gradient(150deg,#2625cd,#3671ef 55%,#70b7f7)", badge:""},

@@ -81,7 +81,8 @@ function render(cat){
       </a>`).join("")}</div>` : ""}`;
 }
 seg($("#catSeg"), b => render(b.dataset.c));
-render("");
+if (SHOW_DRAFTS) $("#count").parentNode.insertAdjacentHTML("afterend", `<a class="btn btn-primary btn-sm" href="write.html">Write a post</a>`);
+loadPosts().then(() => render("")).catch(() => { $("#list").innerHTML = `<div class="empty">${LOAD_HINT}</div>`; });
 </script>
 </body>
 </html>

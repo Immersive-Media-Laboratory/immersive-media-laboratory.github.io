@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Write · IMM Lab</title>
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/prose.css">
+<style>
+.writer{max-width:1440px}
+.gate{max-width:600px;margin-top:32px;background:var(--bg-2);border-radius:28px;padding:32px}
+.gate h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.gate p{color:var(--sub);margin-top:10px;line-height:1.6}
+.gate ul{color:var(--sub);margin-top:14px;padding-left:1.3em;line-height:1.6;list-style:disc}
+.gate li+li{margin-top:8px}
+.gate a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gate .err{color:#c8352b;font-weight:600}
+.gate .field{margin-top:18px}
+.gate .field input{background:#fff}
+.gate .btn-row{margin-top:16px}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.topbar select{width:auto;max-width:min(420px,100%)}
+.who{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px}
+.who i{width:8px;height:8px;border-radius:50%;background:#0a8a55}
+.who button{border:0;background:none;font:inherit;color:var(--blue);cursor:pointer;padding:4px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea,.topbar select{width:100%;height:44px;border-radius:12px;border:0;background:var(--bg-2);padding:0 14px;font:inherit;font-size:15px;color:var(--text);outline:none}
+.field textarea{height:92px;padding:11px 14px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus,.topbar select:focus{box-shadow:0 0 0 2px var(--blue);background:#fff}
+.field input:disabled{color:var(--muted)}
+.title-in{width:100%;border:0;outline:none;background:none;font:inherit;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.04em;color:var(--text);margin-top:24px;padding:4px 0}
+.title-in::placeholder{color:var(--bg-3)}
+.meta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.extras{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:12px}
+.field .cover-box{position:relative;height:92px;margin:0;border-radius:12px;background:var(--bg-2);overflow:hidden;display:grid;place-items:center;color:var(--sub);font-size:14px;font-weight:600;cursor:pointer;transition:box-shadow .2s}
+.cover-box:hover,.cover-box.over{box-shadow:0 0 0 2px var(--blue)}
+.cover-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-box input{display:none}
+.cover-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(11,16,32,.72);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;height:max(560px,calc(100vh - 170px))}
+.pane{display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:20px;background:var(--bg-2);overflow:hidden;transition:box-shadow .2s}
+.pane.over{box-shadow:0 0 0 2px var(--blue)}
+.tools{display:flex;gap:2px;padding:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tools button{min-width:36px;height:36px;padding:0 10px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--text-2);cursor:pointer}
+.tools button:hover{background:var(--bg-3)}
+.tools .photo{margin-left:auto;color:var(--blue)}
+#body{flex:1;width:100%;border:0;outline:none;resize:none;background:none;padding:20px;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}
+.preview{display:block;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:auto;padding:28px 32px}
+.preview h1{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.2;margin:12px 0 16px;overflow-wrap:anywhere}
+.preview .p-cover{margin-top:20px;border-radius:18px;width:100%;height:auto}
+.preview .prose{margin-top:24px;font-size:16px}
+.preview .blank{color:var(--muted)}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 0;background:var(--bg,#fff)}
+.bar .status{margin-right:auto;font-size:14px;font-weight:600;color:var(--muted)}
+.done{margin-top:16px;background:var(--ink);color:#e6edf7;border-radius:20px;padding:20px 24px}
+.done b{color:#fff}
+.done p{font-size:14px;opacity:.75;margin-top:4px}
+.done .btn-row{margin-top:14px}
+.done .btn-ghost{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:1020px){ .meta-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:860px){ .panes{grid-template-columns:1fr;height:auto} .pane{height:70vh} .extras{grid-template-columns:1fr} .who{margin-left:0} }
+</style>
+</head>
+<body data-page="tools">
+<main>
+  <section class="page-head"><div class="wrap writer"><h1>Write</h1></div></section>
+  <section style="padding-block:0 80px">
+    <div class="wrap writer">
+      <div class="gate" id="gate" hidden>
+        <h2>Connect GitHub</h2>
+        <p>Posts are saved straight to the site's GitHub repository, so you need write access to it and a personal access token. The token stays in this browser and is only sent to GitHub.</p>
+        <ul>
+          <li><b>Repository owner or organization member:</b> <a id="tokenFine" target="_blank" rel="noopener">create a fine-grained token</a>. Under Repository access, select only this repository.</li>
+          <li><b>Collaborator on a personal repository:</b> <a id="tokenClassic" target="_blank" rel="noopener">create a classic token</a> with the <code>repo</code> scope. It can reach all your repositories, so keep it safe.</li>
+        </ul>
+        <form id="tokenForm">
+          <div class="field"><label for="token">Token</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… or ghp_…"></div>
+          <p class="err" id="gateErr" hidden></p>
+          <div class="btn-row"><button class="btn btn-primary btn-sm" id="connect">Connect</button></div>
+        </form>
+      </div>
+
+      <div id="app" hidden>
+        <div class="topbar">
+          <select id="pick" aria-label="Post to edit"></select>
+          <span class="who"><i></i><span id="login"></span><button id="signout">Disconnect</button></span>
+        </div>
+        <input class="title-in" id="title" placeholder="Title" aria-label="Title" autocomplete="off">
+        <div class="meta-grid">
+          <div class="field"><label for="cat">Category</label><select id="cat"></select></div>
+          <div class="field"><label for="author">Author</label><input id="author" list="people" autocomplete="off"><datalist id="people"></datalist></div>
+          <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+          <div class="field"><label for="tags">Tags (comma separated)</label><input id="tags" placeholder="Conference, 3DGS" autocomplete="off"></div>
+          <div class="field"><label for="pid">Link name</label><input id="pid" placeholder="from the title" spellcheck="false" autocomplete="off"></div>
+        </div>
+        <div class="extras">
+          <div class="field">
+            <label>Cover photo</label>
+            <label class="cover-box" id="coverBox"><input type="file" id="coverFile" accept="image/*"><span id="coverEmpty">Choose or drop a photo</span></label>
+          </div>
+          <div class="field"><label for="excerpt">Summary for the blog list (blank = first paragraph)</label><textarea id="excerpt"></textarea></div>
+        </div>
+
+        <div class="panes">
+          <div class="pane" id="editor">
+            <div class="tools" id="tools">
+              <button data-a="h2" title="Heading">H2</button>
+              <button data-a="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+              <button data-a="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+              <button data-a="link" title="Link (Ctrl+K)">Link</button>
+              <button data-a="list" title="List">List</button>
+              <button data-a="quote" title="Quote">Quote</button>
+              <button data-a="code" title="Code">Code</button>
+              <button data-a="photo" class="photo" title="Add photos">+ Photo</button>
+              <input type="file" id="bodyFiles" accept="image/*" multiple hidden>
+            </div>
+            <textarea id="body" spellcheck="false" aria-label="Post body in Markdown" placeholder="Write here. Markdown works, and you can drop or paste photos anywhere."></textarea>
+          </div>
+          <div class="pane preview" id="preview" aria-label="Preview"></div>
+        </div>
+
+        <div class="bar">
+          <span class="status" id="status"></span>
+          <button class="btn btn-ghost btn-sm" id="discard" hidden>Discard changes</button>
+          <button class="btn btn-ghost btn-sm" id="saveAlt"></button>
+          <button class="btn btn-primary btn-sm" id="saveMain"></button>
+        </div>
+        <div class="done" id="done" hidden>
+          <b id="doneTitle"></b>
+          <p id="doneNote"></p>
+          <div class="btn-row"><a class="btn btn-ghost btn-sm" id="doneView" target="_blank" rel="noopener">View post</a><a class="btn btn-ghost btn-sm" id="doneCommit" target="_blank" rel="noopener">View commit</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/blog.js"></script>
+<script>
+/* The site's repository. Change these if it moves. */
+const REPO = "heekarii/ImmersiveMediaLaboratory", BRANCH = "main";
+
+const INDEX = "posts/index.json", IMG_DIR = "assets/photos/blog";
+const MAX_SIDE = 1600, KEEP_BYTES = 500 * 1024;   // smaller photos are kept as they are
+const TOKEN_KEY = "immlab-writer-token", DRAFT_PREFIX = "immlab-writer:";
+const ta = $("#body");
+const F = {t:$("#title"), id:$("#pid"), cat:$("#cat"), author:$("#author"), d:$("#date"), tags:$("#tags"), excerpt:$("#excerpt")};
+const today = () => new Date().toLocaleDateString("en-CA");
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} },
+};
+
+let token = null;
+let posts = [];         // posts/index.json as last read from GitHub
+let editing = null;     // id of the saved post being edited; null while it's a new post
+let cover = "";
+let dirty = false, idEdited = false, saving = false;
+const pending = new Map();   // path → photo not committed yet; also kept in IndexedDB so a reload doesn't lose it
+const current = () => posts.find(p => p.id === editing);
+const isPublished = () => !!current() && !current().draft;
+const draftKey = () => DRAFT_PREFIX + (editing || "new");
+
+/* ---------- GitHub ---------- */
+async function gh(path, {method = "GET", body, as = "json"} = {}){
+  const r = await fetch("https://api.github.com" + path, {
+    method, cache:"no-store",
+    headers:{
+      Authorization:`Bearer ${token}`,
+      Accept: as === "json" ? "application/vnd.github+json" : "application/vnd.github.raw+json",
+      "X-GitHub-Api-Version":"2022-11-28",
+      ...(body ? {"Content-Type":"application/json"} : {}),
+    },
+    body: body && JSON.stringify(body),
+  });
+  if (!r.ok) throw Object.assign(new Error(`GitHub ${r.status} on ${path}`), {status:r.status});
+  return r[as]();
+}
+const repo = p => `/repos/${REPO}/${p}`;
+const contents = (path, ref) => repo(`contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(ref)}`);
+const readText = (path, ref = BRANCH) => gh(contents(path, ref), {as:"text"});
+const exists = (path, ref) => readText(path, ref).then(() => true, e => { if (e.status === 404) return false; throw e; });
+const toBase64 = blob => new Promise((res, rej) => {
+  const r = new FileReader();
+  r.onload = () => res(r.result.split(",")[1]); r.onerror = () => rej(r.error);
+  r.readAsDataURL(blob);
+});
+
+/* ---------- connecting ---------- */
+$("#tokenFine").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
+  name:"IMM Lab blog", description:"Publish posts from the IMM Lab site's write page",
+  target_name:REPO.split("/")[0], expires_in:"366", contents:"write"});
+$("#tokenClassic").href = "https://github.com/settings/tokens/new?" + new URLSearchParams({description:"IMM Lab blog", scopes:"repo"});
+
+function showGate(msg){
+  token = null;
+  $("#app").hidden = true; $("#gate").hidden = false;
+  $("#gateErr").textContent = msg || ""; $("#gateErr").hidden = !msg;
+  $("#token").value = "";
+}
+const connectError = e => {
+  if (!e.status) return "Can't reach GitHub. Check your connection and try again.";
+  if (e.status === 401) return "GitHub rejected that token. It may be mistyped or expired — create a new one.";
+  if (e.status === 403) return "GitHub refused the request. The token may need approval, or the rate limit was reached.";
+  return `This token can't see ${REPO}, or ${INDEX} isn't on the ${BRANCH} branch yet.`;
+};
+async function connect(t){
+  token = t;
+  try {
+    const info = await gh(repo("").slice(0, -1));
+    if (info.permissions && !info.permissions.push){
+      store.del(TOKEN_KEY);
+      return showGate(`Your account doesn't have write access to ${REPO}. Ask the owner to add you.`);
+    }
+    posts = JSON.parse(await readText(INDEX));
+    const me = await gh("/user").catch(() => null);
+    $("#login").textContent = me ? `@${me.login}` : REPO;
+  } catch (e) {
+    if (e.status === 401) store.del(TOKEN_KEY);
+    return showGate(connectError(e));
+  }
+  store.set(TOKEN_KEY, t);
+  await loadPending();
+  $("#gate").hidden = true; $("#app").hidden = false;
+  fillPicker();
+  const id = new URLSearchParams(location.search).get("id");
+  openPost(posts.some(p => p.id === id) ? id : null);
+}
+$("#tokenForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = $("#token").value.trim();
+  if (!t) return $("#token").focus();
+  $("#connect").disabled = true;
+  await connect(t);
+  $("#connect").disabled = false;
+});
+$("#signout").onclick = () => {
+  clearTimeout(changed._t);
+  if (dirty) keepChanges();
+  dirty = false; store.del(TOKEN_KEY); showGate();
+};
+
+/* ---------- photos waiting to be committed ---------- */
+const idb = (mode, op) => new Promise((res, rej) => {
+  const o = indexedDB.open("immlab-writer", 1);
+  o.onupgradeneeded = () => o.result.createObjectStore("kv");
+  o.onerror = () => rej(o.error);
+  o.onsuccess = () => { const r = op(o.result.transaction("kv", mode).objectStore("kv")); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); };
+});
+/* load kept photos, dropping any that no unsaved draft mentions any more */
+async function loadPending(){
+  let keys = [];
+  try { keys = await idb("readonly", s => s.getAllKeys()); } catch { return; }
+  let drafts = "";
+  try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith(DRAFT_PREFIX)) drafts += localStorage.getItem(k); } } catch {}
+  for (const k of keys){
+    if (drafts.includes(k)) pending.set(k, await idb("readonly", s => s.get(k)));
+    else await idb("readwrite", s => s.delete(k)).catch(() => {});
+  }
+}
+const keepPhoto = (path, blob) => { pending.set(path, blob); return idb("readwrite", s => s.put(blob, path)).catch(() => {}); };
+const dropPhoto = path => { pending.delete(path); return idb("readwrite", s => s.delete(path)).catch(() => {}); };
+
+/* ---------- form ---------- */
+F.cat.innerHTML = Object.keys(CAT_STYLE).map(c => `<option>${esc(c)}</option>`).join("");
+$("#people").innerHTML = ["IMM Lab", LAB.director.name.replace(/,.*$/, ""), ...LAB.members.map(m => m.n)].map(n => `<option value="${esc(n)}">`).join("");
+
+function fillPicker(){
+  $("#pick").innerHTML = `<option value="">+ New post</option>` + posts.slice().sort((a,b) => b.d.localeCompare(a.d))
+    .map(p => `<option value="${esc(p.id)}">${p.draft ? "[Draft] " : ""}${esc(p.t)}</option>`).join("");
+  $("#pick").value = editing || "";
+}
+const readForm = () => ({t:F.t.value, id:F.id.value, cat:F.cat.value, author:F.author.value, d:F.d.value, tags:F.tags.value, excerpt:F.excerpt.value, cover, md:ta.value});
+function fillForm(s){
+  F.t.value = s.t || ""; F.id.value = s.id || ""; F.cat.value = s.cat || "Lab Life"; F.author.value = s.author || "";
+  F.d.value = s.d || today(); F.tags.value = s.tags || ""; F.excerpt.value = s.excerpt || ""; ta.value = s.md || "";
+  setCover(s.cover || "");
+  F.id.disabled = !!editing;
+}
+/* open a saved post (or a new one); unsaved edits are kept per post, so switching never loses them */
+async function openPost(id){
+  clearTimeout(changed._t);
+  if (dirty) keepChanges();
+  editing = id; idEdited = false; $("#done").hidden = true;
+  $("#pick").value = id || "";
+  history.replaceState(null, "", id ? `write.html?id=${encodeURIComponent(id)}` : "write.html");
+  const kept = store.get(draftKey());
+  if (id){
+    const p = current();
+    let md = "";
+    if (!kept){
+      try { md = await readText(`posts/${id}.md`); }
+      catch (e) { toast(e.status === 404 ? `posts/${id}.md is missing` : "Can't reach GitHub"); }
+      if (editing !== id) return;   // another post was picked while this one loaded
+    }
+    fillForm({...p, tags:(p.tags || []).join(", "), md});
+  } else fillForm({author: store.get("immlab-writer-author") || "IMM Lab"});
+  if (kept){ fillForm(kept); idEdited = !!kept.idEdited; toast("Restored your unsaved changes"); }
+  setDirty(!!kept);
+  preview();
+}
+$("#pick").addEventListener("change", e => openPost(e.target.value || null));
+
+function setDirty(v){
+  dirty = v;
+  $("#discard").hidden = !v;
+  const pub = isPublished();
+  $("#saveMain").textContent = pub ? "Save changes" : "Publish";
+  $("#saveAlt").textContent = pub ? "Move to drafts" : "Save draft";
+  setStatus();
+}
+function setStatus(msg){
+  const words = (ta.value.trim().match(/\S+/g) || []).length;
+  $("#status").textContent = msg || `${words} word${words === 1 ? "" : "s"}${dirty ? " · Unsaved — kept in this browser" : ""}`;
+}
+const keepChanges = () => store.set(draftKey(), {...readForm(), idEdited});
+function changed(){
+  setDirty(true);
+  clearTimeout(changed._t);
+  changed._t = setTimeout(() => { keepChanges(); preview(); }, 180);
+}
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+F.t.addEventListener("input", () => { if (!editing && !idEdited) F.id.value = slugify(F.t.value); });
+F.id.addEventListener("input", () => { idEdited = !!F.id.value; });
+[...Object.values(F), ta].forEach(el => el.addEventListener("input", changed));
+
+$("#discard").onclick = () => {
+  if (!confirm("Discard your unsaved changes?")) return;
+  dirty = false; store.del(draftKey()); openPost(editing);
+};
+
+/* ---------- preview: new photos come from this browser, saved ones from the repository ---------- */
+const siteBase = new URL(".", location.href).href, localURLs = new Map();
+async function repoPhoto(path){
+  const b = await gh(contents(path, BRANCH), {as:"blob"});
+  return path.endsWith(".svg") ? new Blob([b], {type:"image/svg+xml"}) : b;
+}
+function showLocal(img){
+  if (!img.src.startsWith(siteBase)) return;
+  const path = decodeURI(img.src.slice(siteBase.length));
+  /* the known size reserves the photo's space, so the preview doesn't jump when it re-renders while typing */
+  const apply = k => { if (k.w){ img.width = k.w; img.height = k.h; } img.src = k.url; };
+  let k = localURLs.get(path);
+  if (k?.url) return apply(k);
+  if (!k){
+    k = {};
+    localURLs.set(path, k);
+    k.ready = Promise.resolve(pending.get(path) || repoPhoto(path)).then(b => { k.url = URL.createObjectURL(b); }).catch(() => {});
+  }
+  k.ready.then(() => {
+    if (!k.url) return;
+    img.addEventListener("load", () => { k.w = img.naturalWidth; k.h = img.naturalHeight; }, {once:true});
+    apply(k);
+  });
+}
+function preview(){
+  const pane = $("#preview"), top = pane.scrollTop, s = readForm();
+  const hasBody = s.md.trim();
+  pane.innerHTML = `${catBadge(s.cat)}<h1>${esc(s.t.trim() || "Untitled")}</h1>
+    ${byline({author:s.author, d:s.d || today()}, 36)}
+    ${s.cover ? `<img class="p-cover" src="${esc(s.cover)}" alt="">` : ""}
+    <div class="prose" id="pv">${hasBody ? "" : `<p class="blank">The preview shows up here as you write.</p>`}</div>`;
+  if (hasBody) renderMarkdown(s.md, $("#pv"), new URL(`posts/${editing || "new"}.md`, location.href));
+  $$("img", pane).forEach(im => { im.loading = "eager"; if (!im.closest(".avatar")) showLocal(im); });
+  pane.scrollTop = top;
+}
+ta.addEventListener("scroll", () => {
+  const pane = $("#preview"), max = ta.scrollHeight - ta.clientHeight;
+  if (max > 0) pane.scrollTop = ta.scrollTop / max * (pane.scrollHeight - pane.clientHeight);
+});
+
+/* ---------- editing helpers ---------- */
+function insert(text){
+  ta.focus();
+  if (!document.execCommand("insertText", false, text)) ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, "end");
+  changed();
+}
+function wrap(l, r, placeholder){
+  const a = ta.selectionStart, sel = ta.value.slice(a, ta.selectionEnd) || placeholder;
+  insert(l + sel + r);
+  ta.setSelectionRange(a + l.length, a + l.length + sel.length);
+}
+function prefixLines(p){
+  const v = ta.value, a = v.lastIndexOf("\n", ta.selectionStart - 1) + 1;
+  let b = v.indexOf("\n", ta.selectionEnd); if (b < 0) b = v.length;
+  ta.focus(); ta.setSelectionRange(a, b);
+  const out = v.slice(a, b).split("\n").map(l => p + l).join("\n");
+  insert(out);
+  ta.setSelectionRange(a + out.length, a + out.length);
+}
+function link(){
+  const a = ta.selectionStart, sel = ta.value.slice(a, ta.selectionEnd) || "text", url = "https://";
+  insert(`[${sel}](${url})`);
+  ta.setSelectionRange(a + sel.length + 3, a + sel.length + 3 + url.length);
+}
+const ACTIONS = {
+  h2: () => prefixLines("## "), bold: () => wrap("**", "**", "bold"), italic: () => wrap("*", "*", "italic"),
+  link, list: () => prefixLines("- "), quote: () => prefixLines("> "),
+  code: () => ta.value.slice(ta.selectionStart, ta.selectionEnd).includes("\n") ? wrap("```\n", "\n```", "") : wrap("`", "`", "code"),
+  photo: () => $("#bodyFiles").click(),
+};
+$("#tools").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ACTIONS[b.dataset.a](); });
+ta.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  const a = {b:"bold", i:"italic", k:"link"}[e.key.toLowerCase()];
+  if (a){ e.preventDefault(); ACTIONS[a](); }
+});
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && token){ e.preventDefault(); save(!isPublished()); }
+});
+
+/* ---------- photos ---------- */
+async function prepare(file){
+  const ext = {"image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif", "image/svg+xml":"svg"}[file.type];
+  if (ext === "gif" || ext === "svg") return {blob:file, ext};
+  const bmp = await createImageBitmap(file);     // throws on formats the browser can't read (e.g. HEIC)
+  const big = Math.max(bmp.width, bmp.height);
+  if (ext && big <= MAX_SIDE && file.size <= KEEP_BYTES) return {blob:file, ext};
+  const k = Math.min(1, MAX_SIDE / big), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  return {blob: await new Promise(r => c.toBlob(r, "image/jpeg", .85)), ext:"jpg"};
+}
+/* resize if needed and keep it until the post is saved; returns its future path in the repository */
+async function addPhoto(file){
+  const {blob, ext} = await prepare(file);
+  const name = slugify(file.name.replace(/\.[^.]*$/, "")).slice(0, 40) || "photo";
+  const path = `${IMG_DIR}/${name}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+  await keepPhoto(path, blob);
+  return path;
+}
+async function addPhotos(files){
+  const list = [...files].filter(f => f.type.startsWith("image/"));
+  for (const f of list){
+    setStatus("Adding photo…");
+    try {
+      const path = await addPhoto(f);
+      const firstPhoto = !/!\[[^\]]*\]\(/.test(ta.value);
+      const before = ta.value.slice(0, ta.selectionStart);
+      const pad = !before || before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+      insert(`${pad}![](${path})\n\n`);
+      if (firstPhoto && !cover) setCover(path);
+    } catch { toast(`Couldn't read ${f.name} — try a JPG or PNG`); }
+  }
+  setStatus();
+}
+function dropZone(el, onFiles){
+  el.addEventListener("dragover", e => { e.preventDefault(); el.classList.add("over"); });
+  el.addEventListener("dragleave", () => el.classList.remove("over"));
+  el.addEventListener("drop", e => { e.preventDefault(); el.classList.remove("over"); onFiles(e.dataTransfer.files); });
+}
+dropZone($("#editor"), addPhotos);
+$("#bodyFiles").addEventListener("change", e => { addPhotos(e.target.files); e.target.value = ""; });
+ta.addEventListener("paste", e => {
+  const d = e.clipboardData, text = d.getData("text/plain");
+  if (d.files.length && !text){ e.preventDefault(); addPhotos(d.files); return; }
+  /* pasting a URL over selected text makes a link */
+  if (/^https?:\/\/\S+$/.test(text.trim()) && ta.selectionStart !== ta.selectionEnd){
+    e.preventDefault();
+    insert(`[${ta.value.slice(ta.selectionStart, ta.selectionEnd)}](${text.trim()})`);
+  }
+});
+
+function setCover(path){
+  cover = path;
+  $$("#coverBox img, #coverBox .cover-x").forEach(n => n.remove());
+  $("#coverEmpty").hidden = !!path;
+  if (!path) return;
+  const box = $("#coverBox");
+  box.insertAdjacentHTML("beforeend", `<img src="${esc(path)}" alt=""><button type="button" class="cover-x" aria-label="Remove cover">×</button>`);
+  showLocal($("img", box));
+  $(".cover-x", box).onclick = e => { e.preventDefault(); setCover(""); changed(); };
+}
+async function useCover(file){
+  if (!file || !file.type.startsWith("image/")) return;
+  try { setCover(await addPhoto(file)); changed(); }
+  catch { toast(`Couldn't read ${file.name} — try a JPG or PNG`); }
+}
+dropZone($("#coverBox"), fs => useCover(fs[0]));
+$("#coverFile").addEventListener("change", e => { useCover(e.target.files[0]); e.target.value = ""; });
+
+/* ---------- save: everything goes into one commit ---------- */
+function firstParagraph(md){
+  const d = document.createElement("div");
+  d.innerHTML = DOMPurify.sanitize(marked.parse(md, {gfm:true}));
+  const t = $$("p", d).map(p => p.textContent.trim()).find(Boolean) || "";
+  return t.length > 140 ? t.slice(0, 137).trimEnd() + "…" : t;
+}
+async function freeId(list, wanted, ref){
+  const base = slugify(wanted) || `post-${today().replace(/-/g, "")}`;
+  const taken = async id => list.some(p => p.id === id) || await exists(`posts/${id}.md`, ref);
+  let id = base;
+  for (let n = 2; await taken(id); n++) id = `${base}-${n}`;
+  return id;
+}
+/* commit on top of the latest main; if someone else committed meanwhile, redo it on top of theirs */
+async function commitPost(s, draft, photos){
+  const title = s.t.trim();
+  for (let attempt = 0; ; attempt++){
+    const head = (await gh(repo(`git/ref/heads/${BRANCH}`))).object.sha;
+    const list = JSON.parse(await readText(INDEX, head));
+    const id = editing || await freeId(list, s.id || title, head);
+    const entry = {id, t:title, d:s.d || today(), cat:s.cat, author:s.author.trim() || "IMM Lab",
+      excerpt:s.excerpt.trim() || firstParagraph(s.md),
+      tags:s.tags.split(",").map(t => t.trim().replace(/^#/, "")).filter(Boolean), cover:s.cover};
+    if (draft) entry.draft = true;
+    const i = list.findIndex(p => p.id === id);
+    if (i >= 0) list[i] = entry; else list.unshift(entry);
+
+    const file = (path, fields) => ({path, mode:"100644", type:"blob", ...fields});
+    const tree = await gh(repo("git/trees"), {method:"POST", body:{
+      base_tree:(await gh(repo(`git/commits/${head}`))).tree.sha,
+      tree:[
+        ...photos.map(p => file(p.path, {sha:p.sha})),
+        file(`posts/${id}.md`, {content:s.md.trimEnd() + "\n"}),
+        file(INDEX, {content:JSON.stringify(list, null, 2) + "\n"}),
+      ],
+    }});
+    const commit = await gh(repo("git/commits"), {method:"POST", body:{message:`Blog: ${i >= 0 ? "update" : "add"} ${id}`, tree:tree.sha, parents:[head]}});
+    try {
+      await gh(repo(`git/refs/heads/${BRANCH}`), {method:"PATCH", body:{sha:commit.sha}});
+      return {id, entry, list, commit};
+    } catch (e) {
+      if (attempt >= 2 || ![409, 422].includes(e.status)) throw e;
+    }
+  }
+}
+const saveError = e => {
+  if (!e.status) return "Can't reach GitHub — nothing was saved. Your text is kept in this browser.";
+  if ([403, 404].includes(e.status)) return `This token can't write to ${REPO}. It needs Contents: write access.`;
+  if ([409, 422].includes(e.status)) return "Someone else is saving at the same time. Please try again.";
+  return `GitHub returned an error (${e.status}) — nothing was saved. Your text is kept in this browser.`;
+};
+async function save(draft){
+  if (saving) return;
+  const s = readForm(), title = s.t.trim();
+  if (!title){ toast("Add a title first"); F.t.focus(); return; }
+  if (!draft && !s.md.trim()){ toast("Write something before publishing"); ta.focus(); return; }
+
+  saving = true;
+  clearTimeout(changed._t);
+  keepChanges();
+  const oldKey = draftKey(), focused = document.activeElement;
+  $("#app").inert = true;
+  $("#done").hidden = true;
+  setStatus(draft ? "Saving…" : "Publishing…");
+  try {
+    /* photos removed from the post before saving never reach the repository */
+    const used = [...pending.keys()].filter(p => s.md.includes(p) || s.cover === p);
+    const photos = [];
+    for (const path of used){
+      const {sha} = await gh(repo("git/blobs"), {method:"POST", body:{content:await toBase64(pending.get(path)), encoding:"base64"}});
+      photos.push({path, sha});
+    }
+    const {id, entry, list, commit} = await commitPost(s, draft, photos);
+
+    used.forEach(dropPhoto);
+    store.del(oldKey); store.set("immlab-writer-author", entry.author);
+    posts = list; editing = id;
+    F.id.value = id; F.id.disabled = true; F.excerpt.value = entry.excerpt; F.d.value = entry.d; F.tags.value = entry.tags.join(", ");
+    history.replaceState(null, "", `write.html?id=${encodeURIComponent(id)}`);
+    fillPicker(); setDirty(false); preview();
+    setStatus(`Saved at ${new Date().toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"})}`);
+    $("#doneTitle").textContent = draft ? `Saved as a draft: ${entry.t}` : `Published: ${entry.t}`;
+    const local = /^(localhost|127\.)/.test(location.hostname);
+    $("#doneNote").textContent = (draft ? "Hidden from the blog list, but readable in the repository. " : "") +
+      (local ? "It's on GitHub now. Run git pull to see it on this local copy." : "The site updates in about a minute.");
+    $("#doneView").href = `post.html?id=${encodeURIComponent(id)}${draft ? "&drafts" : ""}`;
+    $("#doneCommit").href = commit.html_url || `https://github.com/${REPO}/commits/${BRANCH}`;
+    $("#done").hidden = false;
+    toast(draft ? "Draft saved" : "Published");
+  } catch (e) {
+    console.error(e);
+    if (e.status === 401){ store.del(TOKEN_KEY); dirty = false; showGate("That token has expired or was revoked. Connect a new one — your text is kept."); }
+    else { setStatus(saveError(e)); toast("Not saved"); }
+  } finally {
+    saving = false;
+    $("#app").inert = false;
+    if (focused && focused !== document.body && !$("#app").hidden) focused.focus();
+  }
+}
+$("#saveMain").onclick = () => save(false);
+$("#saveAlt").onclick = () => save(true);
+
+/* ---------- start ---------- */
+const savedToken = store.get(TOKEN_KEY);
+if (savedToken) connect(savedToken); else showGate();
+</script>
+</body>
+</html>

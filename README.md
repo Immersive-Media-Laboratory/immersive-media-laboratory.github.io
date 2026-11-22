@@ -12,7 +12,9 @@ members.html         Members
 gallery.html         Gallery (앨범 + 라이트박스)
 blog.html            Blog 목록 (Lab Life / Research)
 post.html            Blog 글 보기 (post.html?id=글id)
-posts/*.md           ★ 블로그 글 (Markdown)
+write.html           ★ 블로그 글쓰기 도구 (GitHub에 바로 저장, 메뉴에는 없음)
+posts/*.md           블로그 글 (Markdown)
+posts/index.json     블로그 글 목록 (write.html이 자동 관리)
 join.html            Join us + Contact
 assets/css/style.css 공통 스타일
 assets/js/data.js    ★ 모든 내용 데이터 (여기만 고치면 전 페이지 반영)
@@ -30,12 +32,21 @@ assets/logo*.svg     로고
 - 갤러리: 사진을 `assets/photos/`에 넣고 `cover`(대표), `photos`(앨범) 경로 입력
 
 ## 블로그 글 쓰기
-1. `posts/<글id>.md` 파일을 Markdown으로 작성 (제목은 본문에 다시 쓰지 않음)
-2. 이미지는 `posts/<글id>/` 폴더에 넣고 본문에서 `![설명](<글id>/사진.jpg)`로 참조
-3. `data.js`의 `blog` 맨 위에 항목 추가: `id`, `t`(제목), `d`(YYYY-MM-DD), `cat`(`"Lab Life"`/`"Research"`), `author`(멤버 이름이면 프로필 사진 표시), `excerpt`, `tags`, `cover`
-4. `draft:true`면 목록에 안 보임 → `blog.html?drafts`로 미리보기
-- 자세한 예시는 `blog.html?drafts`의 "How to write a blog post" 글 참고
+1. 배포된 사이트의 `write.html` 열기 (메뉴에는 없음. `blog.html?drafts`의 **Write a post**로도 이동 가능)
+2. 처음 한 번 GitHub 토큰 연결 (토큰은 그 브라우저에만 저장되고 GitHub로만 전송됨)
+3. 제목·본문 작성 (오른쪽에 실시간 미리보기). 사진은 끌어다 놓거나 붙여넣기
+4. **Publish** 또는 **Save draft** → 글·목록·사진이 커밋 1개로 저장소에 올라가고 사이트는 1분 안팎에 갱신됨
+- 이미 쓴 글은 write.html 위쪽 메뉴에서 골라 수정. draft는 `blog.html?drafts`에서 볼 수 있음
+- draft도 저장소와 `posts/index.json`에 올라가므로 공개 저장소면 누구나 읽을 수 있음
+- 직접 고칠 때: 글 목록은 `posts/index.json` (`id`, `t` 제목, `d` 날짜, `cat`, `author`, `excerpt`, `tags`, `cover`, `draft`)
 - 글은 fetch로 불러오므로 파일 더블클릭(file://)이 아니라 로컬 서버나 GitHub Pages에서 봐야 해요
+- 웹에서 글을 쓰면 원격 저장소가 앞서가므로, 로컬에서 작업하기 전에 `git pull`
+
+### 토큰과 권한
+- 글 쓰는 사람의 GitHub 계정에 저장소 쓰기 권한이 있어야 함
+- **저장소 소유자, 조직 멤버**: fine-grained 토큰 (이 저장소만, Contents 쓰기)
+- **개인 계정 저장소의 협업자**: fine-grained 토큰을 쓸 수 없어 classic 토큰(`repo` 권한)이 필요함. 이 토큰은 본인의 다른 저장소에도 접근 가능
+- 저장소를 GitHub 조직으로 옮기면 멤버 모두 fine-grained 토큰을 쓸 수 있음. 저장소가 옮겨지면 `write.html` 위쪽의 `REPO` 값을 수정
 
 ## 로컬 미리보기
 ```

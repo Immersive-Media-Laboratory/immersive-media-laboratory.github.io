@@ -1,0 +1,15 @@
+[
+  {
+    "id": "how-to-write-a-post",
+    "t": "How to write a blog post",
+    "d": "2026-10-28",
+    "cat": "Lab Life",
+    "author": "IMM Lab",
+    "excerpt": "A quick guide to publishing posts on the lab blog with the writer page.",
+    "tags": [
+      "Guide"
+    ],
+    "cover": "",
+    "draft": true
+  }
+]

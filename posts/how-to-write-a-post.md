@@ -1,49 +1,37 @@
-Posts are plain **Markdown** files. No server or build step — write, commit, push.
+Posts are written on the **writer page** and saved straight to the site's GitHub repository. You don't need a server, a terminal or any files on your computer.
 
-## 1. Write the post
+## 1. Connect once
 
-Create a file in the `posts/` folder. The file name (without `.md`) is the post's id:
+Open `write.html` on the site. You need a GitHub account with write access to the repository, and a personal access token. The page links to the right token form.
 
-```
-posts/kcgs-2026-review.md
-```
+The token stays in your browser, so you only do this once per browser. On a shared computer, press **Disconnect** when you're done.
 
-Don't repeat the title at the top of the file — the page shows the title, date and author from `data.js`.
+## 2. Write
 
-## 2. Add images
+Fill in the title and write the body on the left. The preview on the right shows what the post will look like.
 
-Put images in a folder named after the post and link them with a relative path:
+- **Photos** — drag them into the editor, paste them, or use **+ Photo**. They are resized for you and uploaded when you save.
+- **Cover** — the first photo you add becomes the cover. You can change or remove it.
+- **Author** — a member's name shows their profile avatar.
+- Unsaved work is kept in your browser, so closing the tab won't lose it.
 
-```
-posts/kcgs-2026-review/poster.jpg
-```
+## 3. Save
 
-```markdown
-![Our poster session](kcgs-2026-review/poster.jpg)
-```
+**Publish** puts the post on the blog. The site updates in about a minute.
 
-## 3. List it in data.js
+**Save draft** keeps it off the blog list, so you can come back to it later. Drafts are still readable by anyone who looks in a public repository, so don't put anything private in them.
 
-Add an entry at the **top** of `blog` in `assets/js/data.js` (newest first):
-
-```js
-{id:"kcgs-2026-review", t:"KCGS 2026 review", d:"2026-07-05", cat:"Lab Life",
- author:"Junseo Choi", excerpt:"Two posters and a lot of seafood in Yeosu.",
- tags:["Conference"], cover:"posts/kcgs-2026-review/poster.jpg"},
-```
-
-- `cat` — `"Lab Life"` or `"Research"`
-- `author` — a member's name shows their profile avatar
-- `draft:true` — hides it from the list; preview at `blog.html?drafts`
+To edit a post later, pick it from the menu at the top of the writer.
 
 ## Markdown cheatsheet
 
 | You type | You get |
 |---|---|
+| `## Heading` | a section heading |
 | `**bold**` | **bold** |
 | `*italic*` | *italic* |
 | `[link](https://...)` | a link |
 | `` `code` `` | `code` |
 | `> quote` | a quote block |
 
-> Tip: run `python3 -m http.server 5173` and open `localhost:5173/blog.html?drafts` to preview before pushing.
+> Tip: selecting text and pasting a URL turns it into a link. Ctrl+S saves.

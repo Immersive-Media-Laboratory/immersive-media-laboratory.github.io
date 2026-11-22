@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/prose.css">
 <style>
 .post-wrap{max-width:760px;margin:0 auto;padding-inline:24px}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--sub);font-size:15px;padding:8px 0}
@@ -18,28 +19,6 @@
 .post-cover{margin:40px 0 0;border-radius:28px;overflow:hidden;background:var(--bg-2)}
 .post-cover img{width:100%;height:auto;max-height:70vh;object-fit:cover}
 .draft-note{margin-top:24px;background:#fff4e0;color:#8a5300;border-radius:14px;padding:12px 16px;font-weight:600;font-size:14px}
-
-/* article typography */
-.prose{margin-top:48px;font-size:18px;line-height:1.8;color:var(--text-2);word-break:keep-all;overflow-wrap:anywhere}
-.prose>*+*{margin-top:1.1em}
-.prose h2{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--text);margin-top:2em}
-.prose h3{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--text);margin-top:1.8em}
-.prose h4{font-size:18px;font-weight:800;color:var(--text);margin-top:1.5em}
-.prose a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.prose strong{color:var(--text);font-weight:700}
-.prose ul,.prose ol{padding-left:1.4em}
-.prose li+li{margin-top:.4em}
-.prose li::marker{color:var(--muted)}
-.prose blockquote{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 14px 14px 0;padding:14px 20px;color:var(--text-2)}
-.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--bg-2);padding:2px 6px;border-radius:6px}
-.prose pre{background:var(--ink);color:#e6edf7;border-radius:16px;padding:18px 20px;overflow-x:auto;font-size:14px;line-height:1.6}
-.prose pre code{background:none;padding:0;font-size:inherit;color:inherit}
-.prose img{border-radius:18px;margin-inline:auto;height:auto}
-.prose hr{border:0;height:1px;background:var(--line);margin-block:2.4em}
-.prose .tbl{overflow-x:auto}
-.prose table{border-collapse:collapse;width:100%;font-size:15px}
-.prose th,.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-.prose th{color:var(--muted);font-weight:700;font-size:13px}
 .post-foot{margin-top:64px;padding-top:32px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
 .post-foot .tags{margin-top:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -64,7 +43,6 @@
 <script src="assets/js/blog.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id");
-const post = validId(id) && ALL_POSTS.find(p => p.id === id);
 const listHref = "blog.html" + (SHOW_DRAFTS ? "?drafts" : "");
 const postHref = p => `post.html?id=${encodeURIComponent(p.id)}${SHOW_DRAFTS ? "&drafts" : ""}`;
 const main = $("#main");
@@ -74,8 +52,7 @@ function stateView(title, msg){
     <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="${listHref}">Back to Blog</a></div></div></section>`;
 }
 
-if (!post) stateView("Post not found", "It may have been moved or removed.");
-else {
+function show(post){
   document.title = `${post.t} · IMM Lab Blog`;
   const i = POSTS.indexOf(post), newer = POSTS[i-1], older = POSTS[i+1];
   main.innerHTML = `
@@ -85,7 +62,7 @@ else {
         <div style="margin-top:20px">${catBadge(post.cat)}</div>
         <h1>${esc(post.t)}</h1>
         <div class="meta">${byline(post, 40)}<span id="readTime"></span></div>
-        ${post.draft ? `<div class="draft-note">Draft — not listed on the blog yet. Remove <code>draft:true</code> in data.js to publish.</div>` : ""}
+        ${post.draft ? `<div class="draft-note">Draft — not listed on the blog yet. <a href="write.html?id=${encodeURIComponent(post.id)}" style="text-decoration:underline">Open it in the writer</a> to publish.</div>` : ""}
       </header>
       ${post.cover ? `<figure class="post-cover"><img src="${esc(post.cover)}" alt="" onerror="this.parentNode.remove()"></figure>` : ""}
       <div class="prose" id="body"><p style="color:var(--muted)">Loading…</p></div>
@@ -111,22 +88,19 @@ else {
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(md => {
       const body = $("#body");
-      body.innerHTML = DOMPurify.sanitize(marked.parse(md, {gfm:true}));
-      const fix = (el, attr) => {
-        const v = el.getAttribute(attr);
-        if (!v || /^([a-z]+:|\/|#)/i.test(v)) return;
-        el.setAttribute(attr, /^(assets|posts)\//.test(v) ? v : new URL(v, base).href);
-      };
-      $$("img", body).forEach(im => { fix(im, "src"); im.loading = "lazy"; });
-      $$("a[href]", body).forEach(a => { fix(a, "href"); if (a.host && a.host !== location.host){ a.target = "_blank"; a.rel = "noopener"; } });
-      $$("table", body).forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.appendChild(t); });
+      renderMarkdown(md, body, base);
       const words = body.textContent.trim().split(/\s+/).length;
       $("#readTime").textContent = `· ${Math.max(1, Math.round(words / 200))} min read`;
     })
     .catch(() => {
-      $("#body").innerHTML = `<p style="color:var(--muted)">Couldn't load this post. ${location.protocol === "file:" ? "Open the site through a local server (python3 -m http.server) — browsers block reading files directly." : "Check that <code>posts/" + esc(post.id) + ".md</code> exists."}</p>`;
+      $("#body").innerHTML = `<p style="color:var(--muted)">Couldn't load this post. Check that <code>posts/${esc(post.id)}.md</code> exists.</p>`;
     });
 }
+
+loadPosts().then(() => {
+  const post = validId(id) && ALL_POSTS.find(p => p.id === id);
+  if (post) show(post); else stateView("Post not found", "It may have been moved or removed.");
+}).catch(() => stateView("Couldn't load the blog", LOAD_HINT));
 </script>
 </body>
 </html>
