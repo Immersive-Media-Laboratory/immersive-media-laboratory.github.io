@@ -80,7 +80,7 @@ renderAlbums();
    A static site can't list a folder itself: on a local server that shows folder listings
    (python3 -m http.server, Live Server) the list comes from there; otherwise (GitHub Pages,
    a file opened directly) it comes from the GitHub repository, so only pushed photos show up. */
-const REPO = "Immersive-Media-Laboratory/ImmersiveMediaLaboratory", BRANCH = "main";
+const REPO = "Immersive-Media-Laboratory/immersive-media-laboratory.github.io", BRANCH = "main";
 const IMG = /\.(jpe?g|png|gif|webp|avif)$/i;
 const byName = (a,b) => a.localeCompare(b, undefined, {numeric:true});
 const dirOf = f => f.replace(/^\.?\/+|\/+$/g, "") + "/";

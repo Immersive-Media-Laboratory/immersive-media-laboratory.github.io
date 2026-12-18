@@ -58,7 +58,8 @@ assets/logo*.svg     로고
 - 글 쓰는 사람의 GitHub 계정에 저장소 쓰기 권한이 있어야 함
 - **저장소 소유자, 조직 멤버**: fine-grained 토큰 (이 저장소만, Contents 쓰기)
 - **개인 계정 저장소의 협업자**: fine-grained 토큰을 쓸 수 없어 classic 토큰(`repo` 권한)이 필요함. 이 토큰은 본인의 다른 저장소에도 접근 가능
-- 저장소를 GitHub 조직으로 옮기면 멤버 모두 fine-grained 토큰을 쓸 수 있음. 저장소가 옮겨지면 `write.html` 위쪽의 `REPO` 값을 수정
+- 저장소를 GitHub 조직으로 옮기면 멤버 모두 fine-grained 토큰을 쓸 수 있음. 저장소가 옮겨지거나 이름이 바뀌면 `write.html`과 `gallery.html` 위쪽의 `REPO` 값을 수정
+- 사이트 주소: https://immersive-media-laboratory.github.io/ (저장소 이름이 `조직명.github.io`라서 루트 주소로 서비스됨)
 
 ## 로컬 미리보기
 ```
