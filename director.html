@@ -68,7 +68,7 @@ $("#card").innerHTML = `
   <div class="role">${esc(d.title)}<br>${esc(d.dept)}<br>Director, Immersive Media Lab</div>
   <dl>
     <div><dt>Office</dt><dd>${esc(d.office)}</dd></div>
-    <div><dt>Phone</dt><dd>${esc(d.tel)}</dd></div>
+    <div><dt>Tel.</dt><dd>${esc(d.tel)}</dd></div>
     <div><dt>Email</dt><dd><button class="copy" data-copy="${d.email}"><span class="mail-text" data-mail="${d.email}"></span>${COPY_ICON}</button></dd></div>
   </dl>`;
 $("#edu").innerHTML = LAB.education.map(e => `<li><span class="yr">${esc(e.y)}</span><div><h4>${esc(e.t)}</h4><p>${esc(e.s)}</p></div></li>`).join("");

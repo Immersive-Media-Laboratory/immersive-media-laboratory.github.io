@@ -7,9 +7,9 @@ index.html           Home
 research.html        Research (3D splat / streaming / 360° 인터랙티브 비주얼)
 director.html        Director
 projects.html        Projects (진행/완료 목록 + 상세 패널)
-publications.html    Publications
+publications.html    Publications (figure 목록 + 상세 패널)
 members.html         Members
-gallery.html         Gallery (앨범 + 라이트박스)
+gallery.html         Gallery (폴더 단위 앨범 + 사진 보기 창)
 blog.html            Blog 목록 (Lab Life / Research)
 post.html            Blog 글 보기 (post.html?id=글id)
 write.html           ★ 블로그 글쓰기 도구 (GitHub에 바로 저장, 메뉴에는 없음)
@@ -26,10 +26,22 @@ assets/logo*.svg     로고
 `assets/js/data.js`만 고치면 돼요 (projects, publications, members, gallery 등).
 - 프로젝트: `s`/`e` 시작·종료 연도, `r`에 `"PI"`/`"Lead"`/`""`
 - 논문: `k`는 `"j"`/`"c"`, `scope`는 `"intl"`(국제)/`"dom"`(국내), `area`는 Research 페이지 분류
+  - `fig`: 목록에서 제목 왼쪽에 나오는 figure 경로 (예: `assets/photos/papers/2027wacv.png`). 4:3 박스에 꽉 차게 잘려서 표시, 비워두면 빈 박스
+  - 논문을 누르면 상세 패널이 열림 (figure 원본 비율, 제목·저자·학회). 선택 입력: `abs`(초록), `links`(버튼, 예: `[{l:"Paper", u:"https://..."}, {l:"Code", u:"..."}]`)
+  - 특정 학회 볼드: `boldVenues`에 학회 이름을 넣으면 학회명(`v`)에 그 이름이 들어간 논문의 학회명 줄이 굵게 표시 (대소문자 무시, 예: `["WACV", "CVPR"]`)
 - 멤버 프로필 사진: `assets/photos/members/`에 넣고 해당 멤버(또는 director)의 `photo`에 경로 입력. 비워두면 이니셜 표시
 - 원형 crop 영역: `photo-crop.html`을 열어 멤버·사진 선택 → 드래그/확대로 영역 지정 → 나온 한 줄을 `data.js`에 붙여넣기 (상세 화면은 원본 비율로 표시)
 - 멤버 상세: `bio`, `email`, `links` 선택 입력 (카드 클릭 시 표시)
-- 갤러리: 사진을 `assets/photos/`에 넣고 `cover`(대표), `photos`(앨범) 경로 입력
+- 졸업생: `alumni`에 추가하면 Members 페이지 맨 아래 Alumni 목록에 표시 (비어 있으면 섹션 숨김)
+  - `n` 이름, `r` 랩에서의 과정(예: `"M.S."`, `"Undergraduate Researcher"`), `y` 기간(예: `"2023 – 2025"`)
+  - 선택: `now` 현재 소속, `links` (예: `[{l:"LinkedIn", u:"https://..."}]`)
+  - 멤버가 졸업하면 `members`에서 지우고 `alumni`로 옮기면 됨
+- 갤러리: 앨범마다 `assets/photos/gallery/` 아래에 폴더를 만들어 사진을 넣고 `folder`에 그 폴더 경로 입력 (예: `folder:"assets/photos/gallery/kcgs2025"`)
+  - 폴더 안 사진(jpg, jpeg, png, gif, webp, avif)이 파일 이름순으로 전부 표시됨 → `01.jpg`, `02.jpg`처럼 번호로 이름 붙이면 순서 지정 가능
+  - `cover`(대표 사진)는 선택. 비워두면 폴더의 첫 사진
+  - `photos`에 경로를 따로 적으면 폴더 사진 앞에 추가됨
+  - 정적 사이트라 폴더 목록을 직접 못 읽어서, 배포된 사이트(GitHub Pages)는 GitHub 저장소의 파일 목록을 씀 → **push한 사진만 보임**. 로컬 서버(`python3 -m http.server`, Live Server)에서는 폴더를 바로 읽어서 push 전 사진도 보임
+  - 사진 창은 화면 가운데 박스로 뜨고, 큰 사진은 비율을 유지한 채 박스에 맞게 줄어듦. 박스 바깥을 클릭하거나 Esc를 누르면 닫힘
 
 ## 블로그 글 쓰기
 1. 배포된 사이트의 `write.html` 열기 (메뉴에는 없음. `blog.html?drafts`의 **Write a post**로도 이동 가능)
@@ -52,6 +64,7 @@ assets/logo*.svg     로고
 ```
 python3 -m http.server 5173
 ```
+→ `http://localhost:5173` 접속. 파일 더블클릭(file://)으로 열면 블로그 글과 갤러리 폴더 사진이 제대로 안 나와요
 
 ## 배포 (택1)
 - **GitHub Pages**: 저장소에 push → Settings › Pages › Branch `main` / root

@@ -17,6 +17,16 @@
 .lead-card .more{margin-left:auto}
 .group-title{font-size:15px;font-weight:700;color:var(--muted);margin:56px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .member.hide{display:none}
+.al-h{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.alumni{border-top:1px solid var(--line)}
+.al{display:grid;grid-template-columns:minmax(140px,1.1fr) 2fr minmax(140px,1.2fr);gap:20px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line)}
+.al .n{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.al .r{color:var(--sub);font-size:15px;font-weight:600}
+.al .r span{color:var(--muted);font-variant-numeric:tabular-nums}
+.al .now{color:var(--text-2);font-size:15px;font-weight:600;text-align:right}
+.al .now a{color:var(--blue);margin-left:10px;font-size:14px}
+@media (max-width:700px){ .al{grid-template-columns:1fr;gap:4px} .al .now{text-align:left} }
+#grid .member .tag{background:#fff}
 .m-head{display:flex;gap:20px;align-items:center}
 .m-head .avatar{width:80px;height:80px;font-size:28px}
 .m-head .role{color:var(--sub);font-weight:600;margin-top:2px}
@@ -47,6 +57,11 @@
       </div>
       <div class="members" id="grid"></div>
       <div class="empty" id="none" hidden>No members in this position yet.</div>
+
+      <div id="alumniSec" hidden>
+        <div class="group-title" style="margin-top:80px"><span class="al-h">Alumni</span><span class="count"><b id="alCount">0</b> alumni</span></div>
+        <div class="alumni" id="alumni"></div>
+      </div>
     </div>
   </section>
 
@@ -73,6 +88,18 @@ const filter = r => {
   $("#none").hidden = n > 0;
 };
 seg($("#posSeg"), b => filter(b.dataset.r)); filter("");
+
+/* alumni list */
+const AL = LAB.alumni || [];
+if (AL.length){
+  $("#alumniSec").hidden = false;
+  $("#alCount").textContent = AL.length;
+  $("#alumni").innerHTML = AL.map(a => `<div class="al">
+    <div class="n">${esc(a.n)}</div>
+    <div class="r">${esc(a.r || "")}${a.y ? ` <span>· ${esc(a.y)}</span>` : ""}</div>
+    <div class="now">${esc(a.now || "")}${(a.links||[]).map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)} ↗</a>`).join("")}</div>
+  </div>`).join("");
+}
 
 /* member detail */
 const pubsOf = name => LAB.publications.filter(p => p.a.toLowerCase().split(/,\s*/).includes(name.toLowerCase()));
