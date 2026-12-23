@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Join Us · IMM Lab</title>
+<title data-ko="지원하기 · IMM Lab">Join Us · IMM Lab</title>
 <meta name="description" content="Open positions at the Immersive Media Lab, Sejong University: Ph.D./M.S. students and undergraduate researchers.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/lang.js"></script>
 <style>
 .join-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
 .jbox{background:rgba(255,255,255,.07);border-radius:20px;padding:24px}
@@ -32,49 +33,49 @@ a.cbox:hover{background:var(--bg-3)}
 </head>
 <body data-page="join">
 <main>
-  <section class="page-head"><div class="wrap"><h1>Join Us</h1></div></section>
+  <section class="page-head"><div class="wrap"><h1 data-ko="지원하기">Join Us</h1></div></section>
 
   <section style="padding-block:40px">
     <div class="wrap">
       <div class="dark-card reveal">
         <div class="glow"></div>
-        <span class="eyebrow">Open Positions</span>
-        <h2 class="h2">We're recruiting.</h2>
-        <p class="lead">If you're interested, feel free to reach out — a short email about yourself and what excites you is a great start.</p>
+        <span class="eyebrow" data-ko="모집 안내">Open Positions</span>
+        <h2 class="h2" data-ko="함께할 분을 찾고 있어요.">We're recruiting.</h2>
+        <p class="lead" data-ko="관심이 있다면 편하게 연락 주세요. 간단한 자기소개와 어떤 연구에 끌리는지 적어 보내주시면 충분해요.">If you're interested, feel free to reach out — a short email about yourself and what excites you is a great start.</p>
         <div class="join-grid">
-          <div class="jbox"><div class="t">Positions</div><div class="v">Ph.D. / M.S. students<br>Undergraduate researchers</div></div>
-          <div class="jbox"><div class="t">Recommended skills</div><div class="v">OpenCV<br>PyTorch</div></div>
-          <div class="jbox"><div class="t">Lab email</div><div class="v"><span class="mail-text" data-mail=""></span></div></div>
+          <div class="jbox"><div class="t" data-ko="모집 대상">Positions</div><div class="v" data-ko="석·박사과정<br>학부연구생">Ph.D. / M.S. students<br>Undergraduate researchers</div></div>
+          <div class="jbox"><div class="t" data-ko="권장 기술">Recommended skills</div><div class="v">OpenCV<br>PyTorch</div></div>
+          <div class="jbox"><div class="t" data-ko="연구실 이메일">Lab email</div><div class="v"><span class="mail-text" data-mail=""></span></div></div>
         </div>
-        <div class="btn-row"><button class="btn btn-primary" id="copyBtn">Copy email address</button><a class="btn btn-ghost" id="mailBtn">Send an email</a></div>
+        <div class="btn-row"><button class="btn btn-primary" id="copyBtn" data-ko="이메일 주소 복사">Copy email address</button><a class="btn btn-ghost" id="mailBtn" data-ko="이메일 보내기">Send an email</a></div>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top:80px">
     <div class="wrap">
-      <span class="eyebrow reveal">Why IMM Lab</span>
-      <h2 class="h2 reveal" data-d="1">Research that leaves the lab.</h2>
+      <span class="eyebrow reveal" data-ko="IMM Lab에서는">Why IMM Lab</span>
+      <h2 class="h2 reveal" data-d="1" data-ko="연구실 밖으로 나가는 연구.">Research that leaves the lab.</h2>
       <div class="why">
-        <div class="reveal" data-d="1"><b>1</b><h3>Publish</h3><p>We encourage students to pursue research that leads to academic publications.</p></div>
-        <div class="reveal" data-d="2"><b>2</b><h3>Collaborate</h3><p>Work on real-world problems together with industry partners.</p></div>
-        <div class="reveal" data-d="3"><b>3</b><h3>Build</h3><p>Hands-on work across NeRF, 3DGS, super-resolution, streaming and XR.</p></div>
+        <div class="reveal" data-d="1"><b>1</b><h3 data-ko="논문">Publish</h3><p data-ko="학생이 논문으로 이어지는 연구를 하도록 도와요.">We encourage students to pursue research that leads to academic publications.</p></div>
+        <div class="reveal" data-d="2"><b>2</b><h3 data-ko="협력">Collaborate</h3><p data-ko="산업체와 함께 현실의 문제를 풀어요.">Work on real-world problems together with industry partners.</p></div>
+        <div class="reveal" data-d="3"><b>3</b><h3 data-ko="구현">Build</h3><p data-ko="NeRF, 3DGS, 초해상도, 스트리밍, XR을 직접 만들어 봐요.">Hands-on work across NeRF, 3DGS, super-resolution, streaming and XR.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top:0" id="contact">
     <div class="wrap">
-      <span class="eyebrow reveal">Contact</span>
-      <h2 class="h2 reveal" data-d="1">Come say hi.</h2>
+      <span class="eyebrow reveal" data-ko="연락처">Contact</span>
+      <h2 class="h2 reveal" data-d="1" data-ko="언제든 놀러 오세요.">Come say hi.</h2>
       <div class="contact">
         <a class="cbox reveal" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sejong+University+Ujeong-dang">
-          <span class="t">Lab ↗</span>
-          <span class="v">#104, Ujeong-dang</span>
-          <span class="s">Sejong University, 209 Neungdong-ro,<br>Gwangjin-gu, Seoul, South Korea</span>
+          <span class="t" data-ko="연구실 ↗">Lab ↗</span>
+          <span class="v" data-ko="우정당 104호">#104, Ujeong-dang</span>
+          <span class="s" data-ko="서울특별시 광진구 능동로 209<br>세종대학교">Sejong University, 209 Neungdong-ro,<br>Gwangjin-gu, Seoul, South Korea</span>
         </a>
         <div class="cbox reveal" data-d="1">
-          <span class="t">Director's office</span>
+          <span class="t" data-ko="교수 연구실">Director's office</span>
           <span class="v" id="office"></span>
           <span class="s" id="officeSub"></span>
         </div>
@@ -94,8 +95,8 @@ a.cbox:hover{background:var(--bg-3)}
 $(".jbox .mail-text").dataset.mail = LAB.email;
 $("#copyBtn").dataset.copy = LAB.email;
 $("#mailBtn").dataset.mailto = LAB.email;
-$("#office").textContent = LAB.director.office;
-$("#officeSub").textContent = `${LAB.director.name} · ${LAB.director.tel}`;
+$("#office").textContent = tr(LAB.director, "office");
+$("#officeSub").textContent = `${tr(LAB.director, "name")} · ${LAB.director.tel}`;
 </script>
 </body>
 </html>

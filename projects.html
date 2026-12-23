@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projects · IMM Lab</title>
+<title data-ko="연구과제 · IMM Lab">Projects · IMM Lab</title>
 <meta name="description" content="Research projects of the Immersive Media Lab, Sejong University.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/lang.js"></script>
 <style>
 .p-group+.p-group{margin-top:48px}
 .p-group h2{font-size:24px;font-weight:800;letter-spacing:-.02em;display:flex;gap:8px;align-items:baseline}
@@ -27,7 +28,7 @@
 </head>
 <body data-page="projects">
 <main>
-  <section class="page-head"><div class="wrap"><h1>Projects</h1></div></section>
+  <section class="page-head"><div class="wrap"><h1 data-ko="연구과제">Projects</h1></div></section>
 
   <section style="padding-block:40px 120px">
     <div class="wrap">
@@ -55,32 +56,32 @@ const agency = p => LAB.agencies[p.agency] || {name:"", color:"var(--muted)"};
 const Y0 = Math.min(...P.map(p => p.start)), Y1 = Math.max(...P.map(p => p.end)) + 1, YEARS = Y1 - Y0;
 
 /* a group with no projects is left out */
-const groups = [["Ongoing", P.filter(p => !done(p))], ["Completed", P.filter(done)]];
+const groups = [[T("Ongoing", "진행 중"), P.filter(p => !done(p))], [T("Completed", "완료"), P.filter(done)]];
 $("#list").innerHTML = groups.filter(([,l]) => l.length).map(([name, l]) => `
   <div class="p-group"><h2 class="reveal">${name} <small>${l.length}</small></h2>
     <div class="p-grid">${l.map((p,k) => `
       <button class="p-card reveal" data-d="${k%2+1}" data-i="${p.i}">
         <span class="stripe" style="background:${agency(p).color}"></span>
         <span class="yr">${yearRange(p)}</span>
-        <h3>${esc(p.title)}</h3>
+        <h3>${esc(tr(p,"title"))}</h3>
         <div class="meta"><span class="badge gray">${esc(p.agency)}</span></div>
       </button>`).join("")}</div></div>`).join("");
 
 function openDetail(i){
   const p = P[i], dur = p.end - p.start + 1;
   const d = openDrawer(`
-    <div>${done(p) ? '<span class="badge gray">Completed</span>' : '<span class="badge green">Ongoing</span>'}<span class="badge gray">${esc(p.agency)}</span></div>
-    <h3 style="margin-top:12px">${esc(p.title)}</h3>
+    <div>${done(p) ? `<span class="badge gray">${T("Completed", "완료")}</span>` : `<span class="badge green">${T("Ongoing", "진행 중")}</span>`}<span class="badge gray">${esc(p.agency)}</span></div>
+    <h3 style="margin-top:12px">${esc(tr(p,"title"))}</h3>
     <div style="margin-top:20px">
       <div class="d-span"><i style="left:${(p.start-Y0)/YEARS*100}%;width:${dur/YEARS*100}%;background:${agency(p).color}"></i></div>
       <div class="d-span-lbl"><span>${Y0}</span><span>${Y1-1}</span></div>
     </div>
     <dl class="d-kv" style="margin-top:20px">
-      <div><dt>Period</dt><dd>${yearRange(p)} · ${dur} yr${dur>1?"s":""}</dd></div>
-      <div><dt>Funding</dt><dd>${esc(p.agency)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(agency(p).name)}</span></dd></div>
+      <div><dt>${T("Period", "기간")}</dt><dd>${yearRange(p)} · ${T(`${dur} yr${dur>1?"s":""}`, `${dur}년`)}</dd></div>
+      <div><dt>${T("Funding", "지원 기관")}</dt><dd>${esc(p.agency)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(tr(agency(p),"name"))}</span></dd></div>
     </dl>
     <div class="btn-row" style="margin-top:24px">
-      <button class="btn btn-ghost" data-nav="-1">← Previous</button><button class="btn btn-ghost" data-nav="1">Next →</button>
+      <button class="btn btn-ghost" data-nav="-1">← ${T("Previous", "이전")}</button><button class="btn btn-ghost" data-nav="1">${T("Next", "다음")} →</button>
     </div>`);
   $$("[data-nav]", d).forEach(b => b.onclick = () => openDetail((i + +b.dataset.nav + P.length) % P.length));
 }

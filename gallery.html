@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gallery · IMM Lab</title>
+<title data-ko="갤러리 · IMM Lab">Gallery · IMM Lab</title>
 <meta name="description" content="Photos from conferences and lab events of the Immersive Media Lab, Sejong University.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/lang.js"></script>
 <style>
 .albums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .album{aspect-ratio:4/5;border-radius:28px;position:relative;overflow:hidden;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:transform .35s var(--ease)}
@@ -47,12 +48,12 @@
 </head>
 <body data-page="gallery">
 <main>
-  <section class="page-head"><div class="wrap"><h1>Gallery</h1></div></section>
+  <section class="page-head"><div class="wrap"><h1 data-ko="갤러리">Gallery</h1></div></section>
   <section style="padding-block:40px 120px"><div class="wrap"><div class="albums" id="albums"></div></div></section>
 </main>
 
 <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true"><div class="lb-box">
-  <div class="lb-bar"><div><h3 id="lbTitle"></h3><span id="lbCount"></span></div><button class="lb-x" id="lbClose" aria-label="Close">×</button></div>
+  <div class="lb-bar"><div><h3 id="lbTitle"></h3><span id="lbCount"></span></div><button class="lb-x" id="lbClose" aria-label="Close" data-ko-aria-label="닫기">×</button></div>
   <div class="lb-stage" id="lbStage"></div>
   <div class="lb-thumbs" id="lbThumbs"></div>
 </div></div>
@@ -74,8 +75,8 @@ function renderAlbums(){
   <button class="album reveal${shown.has(String(i)) ? " in" : ""}" data-d="${i%3+1}" data-i="${i}" style="background:linear-gradient(150deg,${a.colors[0]},${a.colors[1]} 55%,${a.colors[2]})">
     ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ""}
     <span class="big">'${esc(a.year.slice(2))}</span>
-    <span class="top"><span>${esc(a.type)}</span><span>${a.photos.length ? `${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}` : ""}</span></span>
-    <div><h2>${esc(a.title)}</h2><div class="meta">${esc(a.date)}<br>${esc(a.place)}</div></div>
+    <span class="top"><span>${esc(term(a.type))}</span><span>${a.photos.length ? T(`${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}`, `사진 ${a.photos.length}장`) : ""}</span></span>
+    <div><h2>${esc(tr(a,"title"))}</h2><div class="meta">${esc(dateText(a.date))}<br>${esc(tr(a,"place"))}</div></div>
   </button>`;}).join("");
   if (document.readyState !== "loading") observeReveal($("#albums")); // re-render after load: animate the new cards in
 }
@@ -133,16 +134,16 @@ const lb = $("#lb");
 let album = null, idx = 0;
 function show(n){
   const ph = album.photos;
-  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">Photos for this event are coming soon.</div>`; $("#lbCount").textContent = `${album.date} · ${album.place}`; $("#lbThumbs").innerHTML = ""; return; }
+  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">${T("Photos for this event are coming soon.", "사진을 준비하고 있어요.")}</div>`; $("#lbCount").textContent = `${dateText(album.date)} · ${tr(album,"place")}`; $("#lbThumbs").innerHTML = ""; return; }
   idx = (n + ph.length) % ph.length;
-  $("#lbStage").innerHTML = `<button class="lb-nav lb-prev" aria-label="Previous">‹</button><img src="${esc(ph[idx])}" alt="${esc(album.title)} photo ${idx+1}"><button class="lb-nav lb-next" aria-label="Next">›</button>`;
+  $("#lbStage").innerHTML = `<button class="lb-nav lb-prev" aria-label="${T("Previous", "이전")}">‹</button><img src="${esc(ph[idx])}" alt="${esc(tr(album,"title"))} ${T("photo", "사진")} ${idx+1}"><button class="lb-nav lb-next" aria-label="${T("Next", "다음")}">›</button>`;
   $("#lbCount").textContent = `${idx+1} / ${ph.length}`;
   $$("#lbThumbs img").forEach((t,k) => t.classList.toggle("on", k === idx));
   $(".lb-prev").onclick = () => show(idx-1); $(".lb-next").onclick = () => show(idx+1);
 }
 function openAlbum(i){
   album = G[i];
-  $("#lbTitle").textContent = album.title;
+  $("#lbTitle").textContent = tr(album,"title");
   $("#lbThumbs").innerHTML = album.photos.map((p,k) => `<img src="${esc(p)}" alt="" data-k="${k}" loading="lazy">`).join("");
   show(0);
   lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden";

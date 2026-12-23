@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blog · IMM Lab</title>
+<title data-ko="블로그 · IMM Lab">Blog · IMM Lab</title>
 <meta name="description" content="Lab life and research stories from the Immersive Media Lab, Sejong University.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/lang.js"></script>
 <link rel="stylesheet" href="assets/css/prose.css">
 <style>
 .post-wrap{max-width:760px;margin:0 auto;padding-inline:24px}
@@ -54,29 +55,29 @@ const main = $("#main");
 
 function stateView(title, msg){
   main.innerHTML = `<section class="state"><div class="post-wrap"><h1>${title}</h1><p>${msg}</p>
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="${listHref}">Back to Blog</a></div></div></section>`;
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="${listHref}">${T("Back to Blog", "블로그로 돌아가기")}</a></div></div></section>`;
 }
 
 function show(post){
-  document.title = `${post.t} · IMM Lab Blog`;
+  document.title = `${post.t} · IMM Lab ${T("Blog", "블로그")}`;
   const i = POSTS.indexOf(post), newer = POSTS[i-1], older = POSTS[i+1];
   main.innerHTML = `
     <article class="post-wrap">
       <header class="post-head">
-        <a class="back" href="${listHref}">← Blog</a>
+        <a class="back" href="${listHref}">← ${T("Blog", "블로그")}</a>
         <div style="margin-top:20px">${catBadge(post.cat)}</div>
         <h1>${esc(post.t)}</h1>
         <div class="meta">${byline(post, 40)}<span id="readTime"></span></div>
-        ${post.draft ? `<div class="draft-note">Draft — not listed on the blog yet. <a href="write.html?id=${encodeURIComponent(post.id)}" style="text-decoration:underline">Open it in the writer</a> to publish.</div>` : ""}
+        ${post.draft ? `<div class="draft-note">${T("Draft — not listed on the blog yet.", "임시 저장한 글이에요. 블로그 목록에는 아직 보이지 않아요.")} <a href="write.html?id=${encodeURIComponent(post.id)}" style="text-decoration:underline">${T("Open it in the writer</a> to publish.", "글쓰기 페이지에서 열어</a> 공개할 수 있어요.")}</div>` : ""}
       </header>
       ${post.cover ? `<figure class="post-cover"><img src="${esc(post.cover)}" alt="" onerror="this.parentNode.remove()"></figure>` : ""}
-      <div class="prose" id="body"><p style="color:var(--muted)">Loading…</p></div>
+      <div class="prose" id="body"><p style="color:var(--muted)">${T("Loading…", "불러오는 중…")}</p></div>
       <footer class="post-foot">
         ${(post.tags||[]).length ? `<div class="tags">${post.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>` : ""}
-        <div class="btn-row" style="margin-top:0"><button class="btn btn-ghost btn-sm" id="share">Copy link</button></div>
+        <div class="btn-row" style="margin-top:0"><button class="btn btn-ghost btn-sm" id="share">${T("Copy link", "링크 복사")}</button></div>
         ${i >= 0 && (newer || older) ? `<nav class="pn">
-          ${older ? `<a href="${postHref(older)}"><small>← Previous</small><b>${esc(older.t)}</b></a>` : ""}
-          ${newer ? `<a class="next" href="${postHref(newer)}"><small>Next →</small><b>${esc(newer.t)}</b></a>` : ""}
+          ${older ? `<a href="${postHref(older)}"><small>← ${T("Previous", "이전 글")}</small><b>${esc(older.t)}</b></a>` : ""}
+          ${newer ? `<a class="next" href="${postHref(newer)}"><small>${T("Next", "다음 글")} →</small><b>${esc(newer.t)}</b></a>` : ""}
         </nav>` : ""}
       </footer>
     </article>
@@ -84,7 +85,7 @@ function show(post){
 
   $("#share").onclick = async () => {
     const url = location.href.replace(/[?&]drafts\b/, "");
-    toast(await copyText(url) ? "Link copied" : url);
+    toast(await copyText(url) ? T("Link copied", "링크를 복사했어요") : url);
   };
 
   /* load and render posts/<id>.md — images and links are relative to the posts/ folder */
@@ -95,17 +96,17 @@ function show(post){
       const body = $("#body");
       renderMarkdown(md, body, base);
       const words = body.textContent.trim().split(/\s+/).length;
-      $("#readTime").textContent = `· ${Math.max(1, Math.round(words / 200))} min read`;
+      $("#readTime").textContent = `· ${T(`${Math.max(1, Math.round(words / 200))} min read`, `읽는 데 약 ${Math.max(1, Math.round(words / 200))}분`)}`;
     })
     .catch(() => {
-      $("#body").innerHTML = `<p style="color:var(--muted)">Couldn't load this post. Check that <code>posts/${esc(post.id)}.md</code> exists.</p>`;
+      $("#body").innerHTML = `<p style="color:var(--muted)">${T(`Couldn't load this post. Check that <code>posts/${esc(post.id)}.md</code> exists.`, "글을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.")}</p>`;
     });
 }
 
 loadPosts().then(() => {
   const post = validId(id) && ALL_POSTS.find(p => p.id === id);
-  if (post) show(post); else stateView("Post not found", "It may have been moved or removed.");
-}).catch(() => stateView("Couldn't load the blog", LOAD_HINT));
+  if (post) show(post); else stateView(T("Post not found", "글을 찾을 수 없어요"), T("It may have been moved or removed.", "옮겨졌거나 삭제됐을 수 있어요."));
+}).catch(() => stateView(T("Couldn't load the blog", "블로그를 불러오지 못했어요"), LOAD_HINT));
 </script>
 </body>
 </html>

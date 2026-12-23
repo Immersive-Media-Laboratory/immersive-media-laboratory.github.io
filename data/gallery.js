@@ -10,6 +10,7 @@
      type: "Conference",               // 카드 왼쪽 위 글자. 예: "Conference", "Lab"
      date: "Jul 5 – 8, 2027",          // 연도 4자리를 꼭 포함
      place: "Jeju, Korea",
+     placeKo: "제주",                  // 한국어 페이지용. titleKo도 가능 (없으면 영어로 표시)
      folder: "assets/photos/gallery/kcgs2027",
      colors: ["#2625cd", "#3671ef", "#70b7f7"],   // 사진이 없을 때 보이는 배경색 3개
    },
@@ -24,6 +25,7 @@ LAB.gallery = [
     type: "Conference",
     date: "Jul 19 – 23, 2026",
     place: "Los Angeles, U.S.A",
+    placeKo: "미국 로스앤젤레스",
     folder: "assets/photos/gallery/siggraph2026",
     colors: ["#2625cd", "#3671ef", "#70b7f7"],
   },
@@ -32,14 +34,17 @@ LAB.gallery = [
     type: "Conference",
     date: "Jun 30 – Jul 3, 2026",
     place: "Yeosu, Korea",
+    placeKo: "여수",
     folder: "assets/photos/gallery/kcgs2026",
     colors: ["#1b6fd8", "#3fa8e8", "#84ece6"],
   },
   {
     title: "2026 Lab MT",
+    titleKo: "2026 연구실 MT",
     type: "Lab",
     date: "Jun 29, 2026",
     place: "Yeosu, Korea",
+    placeKo: "여수",
     folder: "assets/photos/gallery/mt2026-s",
     colors: ["#d16a9c", "#e59cbf", "#f6c9a8"],
   },
@@ -48,6 +53,7 @@ LAB.gallery = [
     type: "Conference",
     date: "Feb 26 – 28, 2026",
     place: "Hongcheon, Korea",
+    placeKo: "홍천",
     folder: "assets/photos/gallery/hci2026",
     colors: ["#212a35", "#39507e", "#4c79d6"],
   },
@@ -56,6 +62,7 @@ LAB.gallery = [
     type: "Conference",
     date: "Jul 8 – 11, 2025",
     place: "Goseong, Korea",
+    placeKo: "고성",
     folder: "assets/photos/gallery/kcgs2025",
     colors: ["#0f766e", "#2bb3a6", "#84ece6"],
   },

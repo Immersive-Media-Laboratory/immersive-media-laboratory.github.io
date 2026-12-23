@@ -5,6 +5,7 @@
    새 멤버: 아래를 복사해서 LAB.members 안에 붙여넣기
    {
      name: "Gildong Hong",
+     nameKo: "홍길동",                 // 한국어 페이지에 나올 이름 (비우면 영어 이름)
      position: "Master Student",       // "Ph.D. Student" | "Master Student" | "Undergraduate Researcher"
      photo: "assets/photos/members/gdhong.jpg",
      interests: ["3D Reconstruction", "XR"],
@@ -23,6 +24,7 @@
 LAB.members = [
   {
     name: "Junseo Choi",
+    nameKo: "최준서",
     position: "Master Student",
     photo: "assets/photos/members/jschoi.jpg",
     interests: ["3D Gaussian Splatting", "Super-Resolution", "Pose Estimation", "XR"],
@@ -30,6 +32,7 @@ LAB.members = [
   },
   {
     name: "HyeJi Lee",
+    nameKo: "이혜지",
     position: "Master Student",
     photo: "assets/photos/members/hjlee.jpg",
     interests: ["3D/4D Reconstruction", "XR", "Relighting"],
@@ -37,6 +40,7 @@ LAB.members = [
   },  
   {
     name: "Hyunseo Lee",
+    nameKo: "이현서",
     position: "Master Student",
     photo: "assets/photos/members/hslee.jpg",
     interests: ["3D/4D Reconstruction"],
@@ -44,6 +48,7 @@ LAB.members = [
   },
   {
     name: "Jaehwan Kim",
+    nameKo: "김재환",
     position: "Undergraduate Researcher",
     photo: "assets/photos/members/jhkim.jpg",
     interests: ["3D Reconstruction", "Super-Resolution"],
@@ -51,6 +56,7 @@ LAB.members = [
   },
   {
     name: "Youngjun Choi",
+    nameKo: "최영준",
     position: "Undergraduate Researcher",
     photo: "assets/photos/members/yjchoi.jpg",
     interests: ["3D/4D Reconstruction"],
@@ -58,6 +64,7 @@ LAB.members = [
   },
   {
     name: "Sangjun Jeong",
+    nameKo: "정상준",
     position: "Undergraduate Researcher",
     photo: "assets/photos/members/sjjeong.jpg",
     interests: ["Super-Resolution", "Image Generation"],
@@ -65,6 +72,7 @@ LAB.members = [
   },
   {
     name: "Heeseok Cho",
+    nameKo: "조희석",
     position: "Undergraduate Researcher",
     photo: "assets/photos/members/hscho.jpg",
     crop: {x: 0.5, y: 0.417, s: 1},
@@ -73,6 +81,7 @@ LAB.members = [
   },
   {
     name: "Seohyun Yun",
+    nameKo: "윤서현",
     position: "Undergraduate Researcher",
     photo: "assets/photos/members/shyun.jpeg",
     interests: ["3D/4D Reconstruction", "Pose Estimation", "Relighting"],

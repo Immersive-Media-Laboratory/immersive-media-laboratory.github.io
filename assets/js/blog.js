@@ -1,6 +1,6 @@
 /* Blog helpers shared by blog.html, post.html and write.html */
 const SHOW_DRAFTS = new URLSearchParams(location.search).has("drafts");
-const LOAD_HINT = location.protocol === "file:" ? "Open the site through a local server (python3 -m http.server) — browsers block reading files directly." : "Check that posts/index.json exists and is valid.";
+const LOAD_HINT = location.protocol === "file:" ? T("Open the site through a local server (python3 -m http.server) — browsers block reading files directly.", "로컬 서버로 열어주세요 (python3 -m http.server). 파일을 직접 열면 브라우저가 글을 읽지 못해요.") : T("Check that posts/index.json exists and is valid.", "잠시 뒤 다시 시도해 주세요.");
 let ALL_POSTS = [], POSTS = [];
 /* the post list lives in posts/index.json (write.html keeps it up to date); no-cache so a new post shows right away */
 async function loadPosts(){
@@ -26,7 +26,7 @@ const CAT_STYLE = {
   "Research": {bg:"linear-gradient(150deg,#2625cd,#3671ef 55%,#70b7f7)", badge:""},
 };
 const catStyle = c => CAT_STYLE[c] || {bg:"linear-gradient(150deg,#212a35,#39507e 55%,#4c79d6)", badge:"background:var(--bg-2);color:var(--sub)"};
-const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric"});
+const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString(T("en-US", "ko-KR"), {year:"numeric", month:T("short", "long"), day:"numeric"});
 const validId = id => /^[a-z0-9][a-z0-9-]*$/i.test(id || "");
 
 /* author → avatar: director / member photo or initials; anything else gets the lab logo */
@@ -40,5 +40,6 @@ function authorAvatar(name, size=32){
   if (i >= 0) return `<span class="avatar" style="${box};background:${avatarBg(i)}">${avatarInner(LAB.members[i].name, LAB.members[i].photo, LAB.members[i].crop)}</span>`;
   return `<span class="avatar" style="${box};background:var(--bg-2)"><img src="assets/logo-mark.svg" alt="" style="opacity:1;inset:18%;width:64%;height:64%"></span>`;
 }
-const byline = (p, size) => `<span class="byline">${authorAvatar(p.author, size)}<span><b>${esc(p.author || "IMM Lab")}</b><span>${fmtDate(p.d)}</span></span></span>`;
-const catBadge = c => `<span class="badge" style="${catStyle(c).badge}">${esc(c)}</span>`;
+const authorName = n => { const m = [{...LAB.director, name:directorName}, ...LAB.members, ...LAB.alumni].find(m => m.name === n); return m ? tr(m, "name") : n; };
+const byline = (p, size) => `<span class="byline">${authorAvatar(p.author, size)}<span><b>${esc(authorName(p.author || "IMM Lab"))}</b><span>${fmtDate(p.d)}</span></span></span>`;
+const catBadge = c => `<span class="badge" style="${catStyle(c).badge}">${esc(term(c))}</span>`;

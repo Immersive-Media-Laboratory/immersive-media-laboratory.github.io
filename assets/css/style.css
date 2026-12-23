@@ -57,6 +57,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn-ghost{background:var(--bg-2);color:var(--text-2)}
 .btn-ghost:hover{background:var(--bg-3)}
 .btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+.menu{margin-left:auto}
+.lang{height:40px;padding:0 12px;margin-left:6px;border-radius:12px;font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap;transition:background .2s,color .2s}
+.lang:hover{background:var(--bg-2);color:var(--text)}
+html.lang-wait body{visibility:hidden}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
 .burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
 .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--text);border-radius:2px}
 .burger span{position:relative}
@@ -195,7 +200,7 @@ footer nav a:hover{color:var(--blue)}
 .toast .ok{width:20px;height:20px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:12px}
 
 @media (max-width:1020px){
-  .menu{display:none}.burger{display:inline-flex}
+  .menu{display:none}.lang{margin-left:auto}.burger{display:inline-flex}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){

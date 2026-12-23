@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Members · IMM Lab</title>
+<title data-ko="구성원 · IMM Lab">Members · IMM Lab</title>
 <meta name="description" content="Members of the Immersive Media Lab, Sejong University.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/lang.js"></script>
 <style>
 .lead-card{display:flex;align-items:center;gap:24px;background:#fff;border-radius:28px;padding:28px 32px;transition:transform .25s var(--ease),box-shadow .25s}
 .lead-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(0,27,55,.25)}
@@ -46,22 +47,22 @@
 </head>
 <body data-page="members">
 <main>
-  <section class="page-head"><div class="wrap"><h1>Members</h1></div></section>
+  <section class="page-head"><div class="wrap"><h1 data-ko="구성원">Members</h1></div></section>
 
   <section style="padding-block:40px 120px">
     <div class="wrap">
-      <div class="group-title" style="margin-top:0">Director</div>
+      <div class="group-title" style="margin-top:0" data-ko="지도교수">Director</div>
       <a href="director.html" class="lead-card reveal" id="leadCard" style="background:var(--bg-2)"></a>
 
       <div class="group-title">
         <div class="seg" id="posSeg"><span class="thumb"></span></div>
-        <span class="count"><b id="count">0</b> members</span>
+        <span class="count"><b id="count">0</b><span data-ko="명"> members</span></span>
       </div>
       <div class="members" id="grid"></div>
-      <div class="empty" id="none" hidden>No members in this position yet.</div>
+      <div class="empty" id="none" hidden data-ko="아직 이 과정의 구성원이 없어요.">No members in this position yet.</div>
 
       <div id="alumniSec" hidden>
-        <div class="group-title" style="margin-top:80px"><span class="al-h">Alumni</span><span class="count"><b id="alCount">0</b> alumni</span></div>
+        <div class="group-title" style="margin-top:80px"><span class="al-h" data-ko="졸업생">Alumni</span><span class="count"><b id="alCount">0</b><span data-ko="명"> alumni</span></span></div>
         <div class="alumni" id="alumni"></div>
       </div>
     </div>
@@ -79,12 +80,12 @@
 <script src="assets/js/common.js"></script>
 <script>
 const d = LAB.director, M = LAB.members;
-$("#leadCard").innerHTML = `<div class="avatar">${avatarInner(d.name, d.photo, d.crop)}</div><div><h2>${esc(d.name)}</h2><p>${esc(d.title)} · ${esc(d.department)}</p></div><span class="more">Profile</span>`;
+$("#leadCard").innerHTML = `<div class="avatar">${avatarInner(d.name, d.photo, d.crop)}</div><div><h2>${esc(tr(d,"name"))}</h2><p>${esc(tr(d,"title"))} · ${esc(tr(d,"department"))}</p></div><span class="more">${T("Profile", "프로필")}</span>`;
 
 /* position filter — fixed ranks first (shown even when empty), then any other position found in data/members.js */
 const RANKS = ["Ph.D. Student", "Master Student", "Undergraduate Researcher"];
 const positions = [...RANKS, ...new Set(M.map(m => m.position).filter(r => !RANKS.includes(r)))];
-$("#posSeg").insertAdjacentHTML("beforeend", `<button class="on" data-r="">All</button>` + positions.map(r => `<button data-r="${esc(r)}">${esc(r)}s</button>`).join(""));
+$("#posSeg").insertAdjacentHTML("beforeend", `<button class="on" data-r="">${T("All", "전체")}</button>` + positions.map(r => `<button data-r="${esc(r)}">${KO ? esc(term(r)) : esc(r) + "s"}</button>`).join(""));
 $("#grid").innerHTML = M.map(memberCard).join("");
 $$("#grid .member").forEach(c => c.style.background = "var(--bg-2)");
 tilt($$("#grid .member"));
@@ -102,9 +103,9 @@ if (AL.length){
   $("#alumniSec").hidden = false;
   $("#alCount").textContent = AL.length;
   $("#alumni").innerHTML = AL.map(a => `<div class="al">
-    <div class="n">${esc(a.name)}</div>
-    <div class="r">${esc(a.role || "")}${a.period ? ` <span>· ${esc(a.period)}</span>` : ""}</div>
-    <div class="now">${esc(a.now || "")}${(a.links||[]).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+    <div class="n">${esc(tr(a,"name"))}</div>
+    <div class="r">${esc(tr(a,"role") || "")}${a.period ? ` <span>· ${esc(a.period)}</span>` : ""}</div>
+    <div class="now">${esc(tr(a,"now") || "")}${(a.links||[]).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
   </div>`).join("");
 }
 
@@ -113,17 +114,17 @@ const pubsOf = name => LAB.publications.filter(p => p.authors.toLowerCase().spli
 function openMember(i){
   const m = M[i], pubs = pubsOf(m.name);
   const dlg = openDrawer(`
-    ${m.photo ? `<figure class="m-photo"><img src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="const f=this.parentNode; f.nextElementSibling.querySelector('.avatar').hidden=false; f.remove()"></figure>` : ""}
+    ${m.photo ? `<figure class="m-photo"><img src="${esc(m.photo)}" alt="${esc(tr(m,"name"))}" onerror="const f=this.parentNode; f.nextElementSibling.querySelector('.avatar').hidden=false; f.remove()"></figure>` : ""}
     <div class="m-head"><div class="avatar" style="background:${avatarBg(i)}"${m.photo ? " hidden" : ""}>${initials(m.name)}</div>
-      <div><h3>${esc(m.name)}</h3><div class="role">${esc(m.position)}</div></div></div>
-    ${m.bio ? `<p class="m-bio">${esc(m.bio)}</p>` : ""}
-    <div><div class="d-sec">Research interests</div><div class="tags" style="margin-top:10px">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div></div>
-    ${m.email ? `<div><div class="d-sec">Email</div><a class="m-mail" href="mailto:${esc(mailOf(m.email))}">${esc(mailOf(m.email))}</a></div>` : ""}
+      <div><h3>${esc(tr(m,"name"))}</h3><div class="role">${esc(term(m.position))}</div></div></div>
+    ${m.bio ? `<p class="m-bio">${esc(tr(m,"bio"))}</p>` : ""}
+    <div><div class="d-sec">${T("Research interests", "관심 분야")}</div><div class="tags" style="margin-top:10px">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div></div>
+    ${m.email ? `<div><div class="d-sec">${T("Email", "이메일")}</div><a class="m-mail" href="mailto:${esc(mailOf(m.email))}">${esc(mailOf(m.email))}</a></div>` : ""}
     ${m.links && m.links.length ? `<div class="m-links">${linkButtons(m.links)}</div>` : ""}
-    <div><div class="d-sec">Publications · ${pubs.length}</div>
-      ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.year} · ${p.scope==="international"?"International":"Domestic"}</span><h4>${esc(p.title)}</h4></a>`).join("")
-        : `<p style="color:var(--muted);margin-top:8px">No publications yet.</p>`}</div>
-    <div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost" data-nav="-1">← Previous</button><button class="btn btn-ghost" data-nav="1">Next →</button></div>`);
+    <div><div class="d-sec">${T("Publications", "논문")} · ${pubs.length}</div>
+      ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.year} · ${p.scope==="international" ? T("International", "국제") : T("Domestic", "국내")}</span><h4>${esc(tr(p,"title"))}</h4></a>`).join("")
+        : `<p style="color:var(--muted);margin-top:8px">${T("No publications yet.", "아직 등록된 논문이 없어요.")}</p>`}</div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost" data-nav="-1">← ${T("Previous", "이전")}</button><button class="btn btn-ghost" data-nav="1">${T("Next", "다음")} →</button></div>`);
   $$("[data-nav]", dlg).forEach(b => b.onclick = () => openMember((i + +b.dataset.nav + M.length) % M.length));
 }
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".member"); if (c) openMember(+c.dataset.i); });

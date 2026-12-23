@@ -24,6 +24,31 @@
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- language ----------
+   lang.js sets <html lang>. Text in HTML: data-ko="..." replaces the element's content, data-ko-<attribute>="..." an attribute.
+   Text in scripts: T("English", "한국어"). Data: tr(item, "title") reads titleKo and falls back to title. */
+const KO = document.documentElement.lang === "ko";
+const T = (en, ko) => KO ? ko : en;
+const tr = (o, key) => (KO && o[key + "Ko"]) || o[key];
+/* fixed values used in the data files */
+const TERMS = {
+  "Ph.D. Student":"박사과정", "Master Student":"석사과정", "Undergraduate Researcher":"학부연구생",
+  "Lab Life":"연구실 일상", "Research":"연구", "Conference":"학회", "Lab":"연구실",
+};
+const term = s => (KO && TERMS[s]) || s;
+/* "Jun 30 – Jul 3, 2026" → "2026. 6. 30 – 7. 3" */
+function dateText(s){
+  const m = KO && /^(.*),\s*(\d{4})$/.exec(s); if (!m) return s;
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${m[2]}. ` + m[1].replace(/([A-Z][a-z]{2})[a-z]*\.?\s+(\d+)/g, (all, mon, day) => MONTHS.includes(mon) ? `${MONTHS.indexOf(mon) + 1}. ${day}` : all);
+}
+if (KO){
+  document.querySelectorAll("[data-ko]").forEach(el => { if (el.tagName === "META") el.content = el.dataset.ko; else el.innerHTML = el.dataset.ko; });
+  ["placeholder","aria-label","alt","data-cap"].forEach(a => document.querySelectorAll(`[data-ko-${a}]`).forEach(el => el.setAttribute(a, el.getAttribute(`data-ko-${a}`))));
+}
+document.documentElement.classList.remove("lang-wait");
+
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mailOf = s => s.split("|").join("@");
 const initials = n => n.replace(/,.*$/,"").split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
@@ -46,13 +71,13 @@ function fitCrop(img){
 const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 
 const PAGES = [
-  ["research",     "Research",     "research.html"],
-  ["director",     "Director",     "director.html"],
-  ["projects",     "Projects",     "projects.html"],
-  ["publications", "Publications", "publications.html"],
-  ["members",      "Members",      "members.html"],
-  ["gallery",      "Gallery",      "gallery.html"],
-  ["blog",         "Blog",         "blog.html"],
+  ["research",     T("Research", "연구"),         "research.html"],
+  ["director",     T("Director", "지도교수"),     "director.html"],
+  ["projects",     T("Projects", "연구과제"),     "projects.html"],
+  ["publications", T("Publications", "논문"),     "publications.html"],
+  ["members",      T("Members", "구성원"),        "members.html"],
+  ["gallery",      T("Gallery", "갤러리"),        "gallery.html"],
+  ["blog",         T("Blog", "블로그"),           "blog.html"],
 ];
 
 /* ---------- chrome ---------- */
@@ -62,31 +87,32 @@ const PAGES = [
   document.body.insertAdjacentHTML("afterbegin", `
     <div id="progress"></div>
     <header class="nav" id="nav"><div class="wrap nav-in">
-      <a href="index.html" class="brand"><img src="assets/logo-mark.svg" alt="">IMM Lab <small>Sejong Univ.</small></a>
-      <nav class="menu">${PAGES.map(link).join("")}<a href="join.html" class="btn btn-primary btn-sm">Join us</a></nav>
-      <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+      <a href="index.html" class="brand"><img src="assets/logo-mark.svg" alt="">IMM Lab <small>${T("Sejong Univ.", "세종대학교")}</small></a>
+      <nav class="menu">${PAGES.map(link).join("")}<a href="join.html" class="btn btn-primary btn-sm">${T("Join us", "지원하기")}</a></nav>${window.setLang ? `<button class="lang" id="lang" lang="${T("ko", "en")}" aria-label="${T("한국어로 보기", "View in English")}">${T("한국어", "EN")}</button>` : ""}
+      <button class="burger" id="burger" aria-label="${T("Open menu", "메뉴 열기")}"><span></span></button>
     </div></header>
     <div class="sheet" id="sheet"><div class="sheet-panel"><div class="sheet-grab"></div>
-      ${link(["home","Home","index.html"])}${PAGES.map(link).join("")}${link(["join","Join us","join.html"])}
+      ${link(["home",T("Home", "홈"),"index.html"])}${PAGES.map(link).join("")}${link(["join",T("Join us", "지원하기"),"join.html"])}
     </div></div>`);
   document.body.insertAdjacentHTML("beforeend", `
     <footer><div class="wrap">
       <div><img src="assets/logo.svg" alt="IMMLAB — Immersive Media Lab">
-        Immersive Media Laboratory · Sejong University<br>#104, Ujeong-dang, 209 Neungdong-ro, Gwangjin-gu, Seoul, South Korea<br>
+        ${T("Immersive Media Laboratory · Sejong University<br>#104, Ujeong-dang, 209 Neungdong-ro, Gwangjin-gu, Seoul, South Korea", "세종대학교 Immersive Media Laboratory<br>서울특별시 광진구 능동로 209 세종대학교 우정당 104호")}<br>
         <button class="copy" data-copy="${LAB.email}"><span class="mail-text" data-mail="${LAB.email}"></span>${COPY_ICON}</button></div>
-      <nav>${PAGES.map(([,l,h]) => `<a href="${h}">${l}</a>`).join("")}<a href="join.html">Join us</a></nav>
+      <nav>${PAGES.map(([,l,h]) => `<a href="${h}">${l}</a>`).join("")}<a href="join.html">${T("Join us", "지원하기")}</a></nav>
     </div></footer>
     <div class="toast" id="toast"><span class="ok">✓</span><span id="toastMsg"></span></div>`);
 
   // shared "Join us" banner: <section data-cta></section>
   $$("[data-cta]").forEach(el => { el.className = "section"; el.innerHTML = `<div class="wrap">
     <div class="dark-card reveal"><div class="glow"></div>
-      <span class="eyebrow">Join Our Lab</span>
-      <h2 class="h2">Build the next way<br>people see the world.</h2>
-      <p class="lead">We're looking for Ph.D./M.S. students and undergraduate researchers who love computer graphics and computer vision.</p>
-      <div class="btn-row"><a href="join.html" class="btn btn-primary">See open positions</a><button class="btn btn-ghost" data-copy="${LAB.email}">Copy lab email</button></div>
+      <span class="eyebrow">${T("Join Our Lab", "함께해요")}</span>
+      <h2 class="h2">${T("Build the next way<br>people see the world.", "세상을 보는 새로운 방법을<br>함께 만들어요.")}</h2>
+      <p class="lead">${T("We're looking for Ph.D./M.S. students and undergraduate researchers who love computer graphics and computer vision.", "컴퓨터 그래픽스와 컴퓨터 비전을 좋아하는 석·박사과정 학생과 학부연구생을 찾고 있어요.")}</p>
+      <div class="btn-row"><a href="join.html" class="btn btn-primary">${T("See open positions", "모집 안내 보기")}</a><button class="btn btn-ghost" data-copy="${LAB.email}">${T("Copy lab email", "연구실 이메일 복사")}</button></div>
     </div></div>`; });
 
+  if ($("#lang")) $("#lang").onclick = () => setLang(T("ko", "en"));
   const sheet = $("#sheet");
   $("#burger").onclick = () => sheet.classList.add("open");
   sheet.addEventListener("click", e => { if (e.target === sheet || e.target.tagName === "A") sheet.classList.remove("open"); });
@@ -120,7 +146,7 @@ async function copyText(txt){
 function bindMail(root=document){
   $$("[data-mail]", root).forEach(el => { (el.querySelector(".mail-text") || el).textContent = mailOf(el.dataset.mail); });
   $$("[data-copy]", root).forEach(b => { if (b._bound) return; b._bound = true; b.addEventListener("click", async () => {
-    const m = mailOf(b.dataset.copy); toast(await copyText(m) ? "Email address copied" : m);
+    const m = mailOf(b.dataset.copy); toast(await copyText(m) ? T("Email address copied", "이메일 주소를 복사했어요") : m);
   }); });
   $$("[data-mailto]", root).forEach(a => a.href = "mailto:" + mailOf(a.dataset.mailto));
 }
@@ -150,7 +176,7 @@ function seg(el, onChange){
 }
 
 /* ---------- chips (single select) ---------- */
-function chips(el, items, onChange, allLabel="All"){
+function chips(el, items, onChange, allLabel=T("All", "전체")){
   el.innerHTML = `<button class="on" data-v="">${allLabel}</button>` + items.map(([v,l]) => `<button data-v="${esc(v)}">${esc(l ?? v)}</button>`).join("");
   el.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -159,7 +185,7 @@ function chips(el, items, onChange, allLabel="All"){
 }
 
 /* ---------- shared data helpers ---------- */
-const directorName = LAB.director.name.replace(/,.*$/, "");   // without ", Ph.D."
+const directorName = LAB.director.name.replace(/,.*$/, "");   // without ", Ph.D."; always English, like the names in the author lists
 const THIS_YEAR = new Date().getFullYear();
 const yearRange = p => p.start === p.end ? `${p.start}` : `${p.start} – ${p.end}`;
 const isTopPaper = p => /Pattern Analysis|Transactions on Graphics/.test(p.venue);
@@ -180,16 +206,17 @@ function hilite(text, q){
 /* Clicking a row opens the paper itself when it has a doi, otherwise its detail drawer. */
 const doiUrl = d => /^https?:\/\//i.test(d) ? d : "https://doi.org/" + d.replace(/^doi:\s*/i, "");
 const venueHtml = (p, q="") => (p.badges||[]).map(b => `<span class="badge ${b.startsWith("Top")?"gold":""}">${esc(b)}</span>`).join("") + (isBoldVenue(p.venue) ? `<b>${hilite(p.venue,q)}</b>` : hilite(p.venue,q));
-const kindLabel = p => `${p.scope==="international"?"Intl.":"Domestic"} ${p.type==="journal"?"Journal":"Conference"}`;
+const typeLabel = p => p.type === "journal" ? T("Journal", "학술지") : T("Conference", "학술대회");
+const kindLabel = p => `${p.scope === "international" ? T("Intl.", "국제") : T("Domestic", "국내")} ${typeLabel(p)}`;
 const kindBadge = p => `<span class="kind ${p.type==="journal"?"j":"c"}">${kindLabel(p)}</span>`;
 function pubRow(p, q="", i=0){
   const doi = (p.doi || "").trim(), tag = doi ? "a" : "article";
-  const open = doi ? `href="${esc(doiUrl(doi))}" target="_blank" rel="noopener" aria-label="${esc(p.title)} — open paper in a new tab"`
-    : `data-pub="${LAB.publications.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.title)} — details"`;
+  const open = doi ? `href="${esc(doiUrl(doi))}" target="_blank" rel="noopener" aria-label="${esc(tr(p,"title"))} — ${T("open paper in a new tab", "새 탭에서 논문 열기")}"`
+    : `data-pub="${LAB.publications.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(tr(p,"title"))} — ${T("details", "자세히 보기")}"`;
   return `<${tag} class="pub" ${open} style="animation:fade .5s ${Math.min(i,8)*35}ms var(--ease) both">
     <div class="fig">${p.figure ? `<img src="${esc(p.figure)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
     <div>
-      <h4>${hilite(p.title,q)}</h4>
+      <h4>${hilite(tr(p,"title"),q)}</h4>
       <div class="au">${boldAuthors(hilite(p.authors,q))}</div>
       <div class="ve">${venueHtml(p,q)}</div>
     </div>
@@ -198,12 +225,12 @@ function pubRow(p, q="", i=0){
 }
 function openPub(p){
   openDrawer(`<div class="p-detail">
-    ${p.figure ? `<figure class="p-fig"><img src="${esc(p.figure)}" alt="${esc(p.title)} figure" onerror="this.parentNode.remove()"></figure>` : ""}
+    ${p.figure ? `<figure class="p-fig"><img src="${esc(p.figure)}" alt="${esc(tr(p,"title"))}" onerror="this.parentNode.remove()"></figure>` : ""}
     <div>${kindBadge(p)}<span class="p-yr">${p.year}</span></div>
-    <div class="p-head"><h3>${esc(p.title)}</h3>
+    <div class="p-head"><h3>${esc(tr(p,"title"))}</h3>
       <div class="p-au">${boldAuthors(esc(p.authors))}</div>
       <div class="p-ve">${venueHtml(p)}</div></div>
-    ${p.abstract ? `<div><div class="d-sec">Abstract</div><p class="p-abs">${esc(p.abstract)}</p></div>` : ""}
+    ${p.abstract ? `<div><div class="d-sec">${T("Abstract", "초록")}</div><p class="p-abs">${esc(tr(p,"abstract"))}</p></div>` : ""}
     ${p.links && p.links.length ? `<div class="p-links">${linkButtons(p.links)}</div>` : ""}
   </div>`);
 }
@@ -212,9 +239,9 @@ document.addEventListener("keydown", e => { const r = e.target.closest?.(".pub[d
 
 /* ---------- member card + tilt ---------- */
 function memberCard(m, i){
-  return `<button class="member reveal" data-d="${i%4}" data-i="${i}" data-r="${esc(m.position)}" aria-label="${esc(m.name)} — details">
+  return `<button class="member reveal" data-d="${i%4}" data-i="${i}" data-r="${esc(m.position)}" aria-label="${esc(tr(m,"name"))} — ${T("details", "자세히 보기")}">
     <div class="avatar" style="background:${avatarBg(i)}">${avatarInner(m.name, m.photo, m.crop)}</div>
-    <h4>${esc(m.name)}</h4><div class="role">${esc(m.position)}</div>
+    <h4>${esc(tr(m,"name"))}</h4><div class="role">${esc(term(m.position))}</div>
     <div class="tags">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div>
   </button>`;
 }
@@ -233,7 +260,7 @@ function tilt(cards){
 let _drawer;
 function openDrawer(html){
   if (!_drawer){
-    document.body.insertAdjacentHTML("beforeend", `<div class="drawer" id="drawer" aria-hidden="true"><div class="d-panel" role="dialog" aria-modal="true"><button class="d-close" aria-label="Close">×</button><div id="dBody"></div></div></div>`);
+    document.body.insertAdjacentHTML("beforeend", `<div class="drawer" id="drawer" aria-hidden="true"><div class="d-panel" role="dialog" aria-modal="true"><button class="d-close" aria-label="${T("Close", "닫기")}">×</button><div id="dBody"></div></div></div>`);
     _drawer = $("#drawer");
     $(".d-close", _drawer).onclick = closeDrawer;
     _drawer.addEventListener("click", e => { if (e.target === _drawer) closeDrawer(); });

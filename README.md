@@ -34,6 +34,7 @@
    ```js
    {
      name: "Gildong Hong",
+     nameKo: "홍길동",         // 선택: 한국어 페이지용
      position: "Master Student",
      photo: "assets/photos/members/gdhong.jpg",
      interests: ["3D Reconstruction", "XR"],
@@ -66,7 +67,8 @@
 `data/projects.js`의 `LAB.projects` 맨 위에 추가해요.
 ```js
 {
-  title: "과제명",
+  title: "Project title",
+  titleKo: "과제명",          // 선택: 한국어 페이지용
   agency: "NRF",
   start: 2026,
   end: 2028,
@@ -105,6 +107,30 @@
 | 02 | YouTube 영상. `data-youtube`에 영상 ID 넣기 (`youtu.be/` 뒤, `?` 앞부분) |
 | 03 | `pano.jpg`. 360° 이미지. 가로세로 비율이 바뀌면 `research.html`의 `RATIO`도 수정 |
 
+## 한국어 / 영어
+
+상단의 `한국어` / `EN` 버튼으로 언어를 바꿔요. 처음에는 영어로 열리고, 고른 언어는 브라우저에 기억돼요. 주소 뒤에 `?lang=ko`를 붙이면 한국어로 열리는 링크가 돼요.
+
+**데이터(`data/`)는 항목 이름 뒤에 `Ko`를 붙여 한국어를 적어요.** 비우거나 빼면 영어가 그대로 나와요.
+```js
+title: "Super-Resolution-enabled 4D Gaussian Splatting Model",
+titleKo: "과제의 한국어 이름",
+```
+
+| 파일 | 자주 쓰는 한국어 항목 |
+|---|---|
+| `members.js` | `nameKo`, `bioKo` (졸업생은 `nameKo`, `roleKo`, `nowKo`) |
+| `projects.js` | `titleKo`, 지원 기관의 `nameKo` |
+| `publications.js` | `titleKo`, `abstractKo` |
+| `gallery.js` | `titleKo`, `placeKo` |
+| `director.js` | `nameKo`, `titleKo`, `departmentKo`, `officeKo` 등 |
+| `lab.js` | 연구 분야의 `nameKo`, `topicsKo` |
+
+- `position`, 앨범의 `type`과 `date`는 정해진 영어 값으로 적으면 자동으로 바뀌어요.
+- **페이지에 적힌 문구**는 HTML 태그의 `data-ko="..."`를 고쳐요. 태그 안의 영어를 바꾸면 `data-ko`도 함께 바꿔주세요.
+- 메뉴와 푸터 문구는 `assets/js/common.js`에 `T("English", "한국어")`로 적혀 있어요.
+- 블로그 글은 번역되지 않고 쓴 언어 그대로 나와요.
+
 ## 블로그 글 쓰기
 
 1. [`write.html`](https://immersive-media-laboratory.github.io/write.html) 열기 (메뉴에는 없음)
@@ -142,7 +168,7 @@ posts/                블로그 글(.md)과 글 목록(index.json). write.html�
 assets/
   photos/             사진 (members, papers, gallery, blog)
   css/                style.css 공통 스타일, prose.css 블로그 본문
-  js/                 common.js 메뉴·푸터·공통 기능, blog.js 블로그
+  js/                 common.js 메뉴·푸터·공통 기능, lang.js 언어 선택, blog.js 블로그
   logo*.svg           로고
 intranet/             /intranet 주소를 연구실 인트라넷으로 연결
 ```
