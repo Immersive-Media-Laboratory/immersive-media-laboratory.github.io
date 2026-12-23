@@ -71,7 +71,7 @@ function fitCrop(img){
 const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 
 const PAGES = [
-  ["research",     T("Research", "연구"),         "research.html"],
+  ["research",     T("Research", "연구 분야"),         "research.html"],
   ["director",     T("Director", "지도교수"),     "director.html"],
   ["projects",     T("Projects", "연구과제"),     "projects.html"],
   ["publications", T("Publications", "논문"),     "publications.html"],
@@ -88,28 +88,28 @@ const PAGES = [
     <div id="progress"></div>
     <header class="nav" id="nav"><div class="wrap nav-in">
       <a href="index.html" class="brand"><img src="assets/logo-mark.svg" alt="">IMM Lab <small>${T("Sejong Univ.", "세종대학교")}</small></a>
-      <nav class="menu">${PAGES.map(link).join("")}<a href="join.html" class="btn btn-primary btn-sm">${T("Join us", "지원하기")}</a></nav>${window.setLang ? `<button class="lang" id="lang" lang="${T("ko", "en")}" aria-label="${T("한국어로 보기", "View in English")}">${T("한국어", "EN")}</button>` : ""}
+      <nav class="menu">${PAGES.map(link).join("")}<a href="join.html" class="btn btn-primary btn-sm">${T("Join us", "모집 안내")}</a></nav>${window.setLang ? `<button class="lang" id="lang" lang="${T("ko", "en")}" aria-label="${T("한국어로 보기", "View in English")}">${T("한국어", "EN")}</button>` : ""}
       <button class="burger" id="burger" aria-label="${T("Open menu", "메뉴 열기")}"><span></span></button>
     </div></header>
     <div class="sheet" id="sheet"><div class="sheet-panel"><div class="sheet-grab"></div>
-      ${link(["home",T("Home", "홈"),"index.html"])}${PAGES.map(link).join("")}${link(["join",T("Join us", "지원하기"),"join.html"])}
+      ${link(["home",T("Home", "홈"),"index.html"])}${PAGES.map(link).join("")}${link(["join",T("Join us", "모집 안내"),"join.html"])}
     </div></div>`);
   document.body.insertAdjacentHTML("beforeend", `
     <footer><div class="wrap">
       <div><img src="assets/logo.svg" alt="IMMLAB — Immersive Media Lab">
         ${T("Immersive Media Laboratory · Sejong University<br>#104, Ujeong-dang, 209 Neungdong-ro, Gwangjin-gu, Seoul, South Korea", "세종대학교 Immersive Media Laboratory<br>서울특별시 광진구 능동로 209 세종대학교 우정당 104호")}<br>
         <button class="copy" data-copy="${LAB.email}"><span class="mail-text" data-mail="${LAB.email}"></span>${COPY_ICON}</button></div>
-      <nav>${PAGES.map(([,l,h]) => `<a href="${h}">${l}</a>`).join("")}<a href="join.html">${T("Join us", "지원하기")}</a></nav>
+      <nav>${PAGES.map(([,l,h]) => `<a href="${h}">${l}</a>`).join("")}<a href="join.html">${T("Join us", "모집 안내")}</a></nav>
     </div></footer>
     <div class="toast" id="toast"><span class="ok">✓</span><span id="toastMsg"></span></div>`);
 
   // shared "Join us" banner: <section data-cta></section>
   $$("[data-cta]").forEach(el => { el.className = "section"; el.innerHTML = `<div class="wrap">
     <div class="dark-card reveal"><div class="glow"></div>
-      <span class="eyebrow">${T("Join Our Lab", "함께해요")}</span>
-      <h2 class="h2">${T("Build the next way<br>people see the world.", "세상을 보는 새로운 방법을<br>함께 만들어요.")}</h2>
-      <p class="lead">${T("We're looking for Ph.D./M.S. students and undergraduate researchers who love computer graphics and computer vision.", "컴퓨터 그래픽스와 컴퓨터 비전을 좋아하는 석·박사과정 학생과 학부연구생을 찾고 있어요.")}</p>
-      <div class="btn-row"><a href="join.html" class="btn btn-primary">${T("See open positions", "모집 안내 보기")}</a><button class="btn btn-ghost" data-copy="${LAB.email}">${T("Copy lab email", "연구실 이메일 복사")}</button></div>
+      <span class="eyebrow">${T("Join Our Lab", "모집 안내")}</span>
+      <h2 class="h2">${T("Build the next way<br>people see the world.", "함께 연구할<br>학생을 모집합니다")}</h2>
+      <p class="lead">${T("We're looking for Ph.D./M.S. students and undergraduate researchers who love computer graphics and computer vision.", "컴퓨터 그래픽스와 컴퓨터 비전에 관심 있는 석·박사과정 및 학부연구생의 지원을 기다립니다.")}</p>
+      <div class="btn-row"><a href="join.html" class="btn btn-primary">${T("See open positions", "자세히 보기")}</a><button class="btn btn-ghost" data-copy="${LAB.email}">${T("Copy lab email", "이메일 주소 복사")}</button></div>
     </div></div>`; });
 
   if ($("#lang")) $("#lang").onclick = () => setLang(T("ko", "en"));
@@ -146,7 +146,7 @@ async function copyText(txt){
 function bindMail(root=document){
   $$("[data-mail]", root).forEach(el => { (el.querySelector(".mail-text") || el).textContent = mailOf(el.dataset.mail); });
   $$("[data-copy]", root).forEach(b => { if (b._bound) return; b._bound = true; b.addEventListener("click", async () => {
-    const m = mailOf(b.dataset.copy); toast(await copyText(m) ? T("Email address copied", "이메일 주소를 복사했어요") : m);
+    const m = mailOf(b.dataset.copy); toast(await copyText(m) ? T("Email address copied", "이메일 주소를 복사했습니다") : m);
   }); });
   $$("[data-mailto]", root).forEach(a => a.href = "mailto:" + mailOf(a.dataset.mailto));
 }

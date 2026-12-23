@@ -1,6 +1,6 @@
 /* Blog helpers shared by blog.html, post.html and write.html */
 const SHOW_DRAFTS = new URLSearchParams(location.search).has("drafts");
-const LOAD_HINT = location.protocol === "file:" ? T("Open the site through a local server (python3 -m http.server) — browsers block reading files directly.", "로컬 서버로 열어주세요 (python3 -m http.server). 파일을 직접 열면 브라우저가 글을 읽지 못해요.") : T("Check that posts/index.json exists and is valid.", "잠시 뒤 다시 시도해 주세요.");
+const LOAD_HINT = location.protocol === "file:" ? T("Open the site through a local server (python3 -m http.server) — browsers block reading files directly.", "로컬 서버(python3 -m http.server)로 열어야 글을 불러올 수 있습니다.") : T("Check that posts/index.json exists and is valid.", "글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
 let ALL_POSTS = [], POSTS = [];
 /* the post list lives in posts/index.json (write.html keeps it up to date); no-cache so a new post shows right away */
 async function loadPosts(){

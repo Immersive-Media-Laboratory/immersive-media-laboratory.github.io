@@ -59,7 +59,7 @@
         <span class="count"><b id="count">0</b><span data-ko="명"> members</span></span>
       </div>
       <div class="members" id="grid"></div>
-      <div class="empty" id="none" hidden data-ko="아직 이 과정의 구성원이 없어요.">No members in this position yet.</div>
+      <div class="empty" id="none" hidden data-ko="현재 해당 과정의 구성원이 없습니다.">No members in this position yet.</div>
 
       <div id="alumniSec" hidden>
         <div class="group-title" style="margin-top:80px"><span class="al-h" data-ko="졸업생">Alumni</span><span class="count"><b id="alCount">0</b><span data-ko="명"> alumni</span></span></div>
@@ -123,7 +123,7 @@ function openMember(i){
     ${m.links && m.links.length ? `<div class="m-links">${linkButtons(m.links)}</div>` : ""}
     <div><div class="d-sec">${T("Publications", "논문")} · ${pubs.length}</div>
       ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.year} · ${p.scope==="international" ? T("International", "국제") : T("Domestic", "국내")}</span><h4>${esc(tr(p,"title"))}</h4></a>`).join("")
-        : `<p style="color:var(--muted);margin-top:8px">${T("No publications yet.", "아직 등록된 논문이 없어요.")}</p>`}</div>
+        : `<p style="color:var(--muted);margin-top:8px">${T("No publications yet.", "등록된 논문이 없습니다.")}</p>`}</div>
     <div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost" data-nav="-1">← ${T("Previous", "이전")}</button><button class="btn btn-ghost" data-nav="1">${T("Next", "다음")} →</button></div>`);
   $$("[data-nav]", dlg).forEach(b => b.onclick = () => openMember((i + +b.dataset.nav + M.length) % M.length));
 }

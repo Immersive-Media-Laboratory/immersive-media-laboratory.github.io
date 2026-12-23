@@ -27,7 +27,7 @@ LAB.education = [
     school: "Korea Advanced Institute of Science and Technology (KAIST)",
     schoolKo: "한국과학기술원(KAIST)",
     detail: "Graduate School of Culture Technology (GSCT) · Advisor: Prof. Junyong Noh",
-    detailKo: "문화기술대학원 · 지도교수: 노준용",
+    detailKo: "문화기술대학원 (지도교수: 노준용)",
   },
   {
     degree: "M.S.",
@@ -35,7 +35,7 @@ LAB.education = [
     school: "Korea Advanced Institute of Science and Technology (KAIST)",
     schoolKo: "한국과학기술원(KAIST)",
     detail: "Graduate School of Culture Technology (GSCT) · Advisor: Prof. Junyong Noh",
-    detailKo: "문화기술대학원 · 지도교수: 노준용",
+    detailKo: "문화기술대학원 (지도교수: 노준용)",
   },
   {
     degree: "B.S.",
@@ -50,8 +50,8 @@ LAB.education = [
 /* period에 "Present"가 들어 있으면 현재 직책으로 강조돼요. */
 LAB.experience = [
   { period: "2024 – Present", place: "Sejong University", placeKo: "세종대학교", role: "Assistant Professor", roleKo: "조교수" },
-  { period: "2025 – Present", place: "7min", role: "Co-founder", roleKo: "공동 창업자" },
-  { period: "2022 – 2023", place: "KAI Inc.", role: "CEO", roleKo: "대표이사(CEO)" },
-  { period: "2021", place: "KAI Inc.", role: "CTO", roleKo: "최고기술책임자(CTO)" },
-  { period: "2015 – 2021", place: "KAI Inc.", role: "Technical Lead", roleKo: "기술 리드" },
+  { period: "2025 – Present", place: "7min", role: "Co-founder", roleKo: "공동창업자" },
+  { period: "2022 – 2023", place: "KAI Inc.", role: "CEO" },
+  { period: "2021", place: "KAI Inc.", role: "CTO" },
+  { period: "2015 – 2021", place: "KAI Inc.", role: "Technical Lead" },
 ];

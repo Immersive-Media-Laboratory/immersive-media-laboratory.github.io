@@ -77,7 +77,7 @@ function openDetail(i){
       <div class="d-span-lbl"><span>${Y0}</span><span>${Y1-1}</span></div>
     </div>
     <dl class="d-kv" style="margin-top:20px">
-      <div><dt>${T("Period", "기간")}</dt><dd>${yearRange(p)} · ${T(`${dur} yr${dur>1?"s":""}`, `${dur}년`)}</dd></div>
+      <div><dt>${T("Period", "연구 기간")}</dt><dd>${yearRange(p)} · ${T(`${dur} yr${dur>1?"s":""}`, `${dur}년`)}</dd></div>
       <div><dt>${T("Funding", "지원 기관")}</dt><dd>${esc(p.agency)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(tr(agency(p),"name"))}</span></dd></div>
     </dl>
     <div class="btn-row" style="margin-top:24px">

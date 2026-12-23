@@ -45,7 +45,7 @@
     <div class="wrap">
       <div class="tools reveal">
         <div class="seg" id="catSeg"><span class="thumb"></span><button class="on" data-c="" data-ko="전체">All</button><button data-c="Lab Life" data-ko="연구실 일상">Lab Life</button><button data-c="Research" data-ko="연구">Research</button></div>
-        <span class="count"><b id="count">0</b><span data-ko="개의 글"> posts</span></span>
+        <span class="count"><b id="count">0</b><span data-ko="편"> posts</span></span>
       </div>
       <div id="list"></div>
     </div>
@@ -73,7 +73,7 @@ const tagline = p => `<div class="tagline">${catBadge(p.cat)}${(p.tags||[]).map(
 function render(cat){
   const list = POSTS.filter(p => !cat || p.cat === cat);
   $("#count").textContent = list.length;
-  if (!list.length){ $("#list").innerHTML = `<div class="empty">${T("No posts yet — stay tuned.", "아직 글이 없어요. 곧 올릴게요.")}</div>`; return; }
+  if (!list.length){ $("#list").innerHTML = `<div class="empty">${T("No posts yet — stay tuned.", "등록된 글이 없습니다.")}</div>`; return; }
   const [first, ...rest] = list;
   $("#list").innerHTML = `
     <a class="feature" href="${href(first)}" style="animation:fade .6s var(--ease) both">

@@ -34,7 +34,7 @@
             <div class="seg" id="scopeSeg"><span class="thumb"></span><button class="on" data-s="" data-ko="전체">All</button><button data-s="international" data-ko="국제">International</button><button data-s="domestic" data-ko="국내">Domestic</button></div>
             <div class="seg" id="kindSeg"><span class="thumb"></span><button class="on" data-k="" data-ko="전체">All</button><button data-k="journal" data-ko="학술지">Journal</button><button data-k="conference" data-ko="학술대회">Conference</button></div>
           </div>
-          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search title, author, venue" data-ko-placeholder="제목, 저자, 학회 검색"></label>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search title, author, venue" data-ko-placeholder="제목, 저자, 학회명 검색"></label>
         </div>
         <span class="count"><b id="count">0</b><span data-ko="편"> papers</span></span>
       </div>
@@ -68,7 +68,7 @@ function render(){
   const q = F.q.toLowerCase();
   const list = PUBS.filter(p => (!F.scope || p.scope === F.scope) && (!F.type || p.type === F.type) && (!q || (p.title+" "+(p.titleKo||"")+" "+p.authors+" "+p.venue).toLowerCase().includes(q)));
   $("#count").textContent = list.length;
-  if (!list.length){ $("#pubs").innerHTML = `<div class="empty">${T("No papers found. Try another keyword.", "검색 결과가 없어요. 다른 단어로 찾아보세요.")}</div>`; return; }
+  if (!list.length){ $("#pubs").innerHTML = `<div class="empty">${T("No papers found. Try another keyword.", "검색 결과가 없습니다.")}</div>`; return; }
   let i = 0;
   $("#pubs").innerHTML = [...new Set(list.map(p => p.year))].map(y => {
     const ps = list.filter(p => p.year === y);

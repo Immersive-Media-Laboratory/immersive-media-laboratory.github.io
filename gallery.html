@@ -134,7 +134,7 @@ const lb = $("#lb");
 let album = null, idx = 0;
 function show(n){
   const ph = album.photos;
-  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">${T("Photos for this event are coming soon.", "사진을 준비하고 있어요.")}</div>`; $("#lbCount").textContent = `${dateText(album.date)} · ${tr(album,"place")}`; $("#lbThumbs").innerHTML = ""; return; }
+  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">${T("Photos for this event are coming soon.", "사진은 준비 중입니다.")}</div>`; $("#lbCount").textContent = `${dateText(album.date)} · ${tr(album,"place")}`; $("#lbThumbs").innerHTML = ""; return; }
   idx = (n + ph.length) % ph.length;
   $("#lbStage").innerHTML = `<button class="lb-nav lb-prev" aria-label="${T("Previous", "이전")}">‹</button><img src="${esc(ph[idx])}" alt="${esc(tr(album,"title"))} ${T("photo", "사진")} ${idx+1}"><button class="lb-nav lb-next" aria-label="${T("Next", "다음")}">›</button>`;
   $("#lbCount").textContent = `${idx+1} / ${ph.length}`;
