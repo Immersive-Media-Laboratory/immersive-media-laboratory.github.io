@@ -110,7 +110,7 @@
 1. [`write.html`](https://immersive-media-laboratory.github.io/write.html) 열기 (메뉴에는 없음)
 2. 처음 한 번 GitHub 토큰 연결 ([토큰 만들기](#글쓰기-토큰))
 3. 글 작성. 사진은 끌어다 놓거나 붙여넣기
-4. **Publish**로 공개하거나 **Save draft**로 임시 저장
+4. **공개하기**를 누르거나, 나중에 이어 쓰려면 **임시 저장**
 
 - 이미 쓴 글은 `write.html` 위쪽 메뉴에서 골라 수정해요.
 - 임시 저장한 글은 [`blog.html?drafts`](https://immersive-media-laboratory.github.io/blog.html?drafts)에서 볼 수 있어요.
@@ -121,7 +121,7 @@
 저장소 쓰기 권한이 있는 GitHub 계정이 필요해요. `write.html`의 링크를 누르면 필요한 설정이 채워진 **fine-grained 토큰** 만들기 화면이 열려요. **Repository access**에서 이 저장소만 고르면 돼요.
 
 - 조직 설정에 따라 관리자의 승인이 필요할 수 있어요.
-- 토큰은 그 브라우저에만 저장돼요. 공용 PC에서는 쓴 뒤 **Disconnect**를 누르세요.
+- 토큰은 그 브라우저에만 저장돼요. 공용 PC에서는 쓴 뒤 **연결 해제**를 누르세요.
 
 ## 로컬에서 미리보기
 
