@@ -96,6 +96,15 @@
 
 폴더 안의 사진은 자동으로 모두 나와요. 다만 배포된 사이트는 GitHub의 파일 목록을 읽기 때문에 **push한 사진만 보여요.**
 
+### Research 페이지 오른쪽 자료 바꾸기
+이미지는 `assets/photos/research/`에 있고, 같은 이름으로 덮어쓰면 바뀌어요. 문구와 영상은 `research.html`의 `id="rVisual"` 안에서 고쳐요.
+
+| 분야 | 자료 |
+|---|---|
+| 01 | `sr-1-before.jpg` / `sr-1-after.jpg`, `sr-2-before.jpg` / `sr-2-after.jpg`. 같은 장면, 같은 크기의 비교 이미지 2쌍 |
+| 02 | YouTube 영상. `data-youtube`에 영상 ID 넣기 (`youtu.be/` 뒤, `?` 앞부분) |
+| 03 | `pano.jpg`. 360° 이미지. 가로세로 비율이 바뀌면 `research.html`의 `RATIO`도 수정 |
+
 ## 블로그 글 쓰기
 
 1. [`write.html`](https://immersive-media-laboratory.github.io/write.html) 열기 (메뉴에는 없음)

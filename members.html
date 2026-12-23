@@ -31,9 +31,11 @@
 .m-head .avatar{width:80px;height:80px;font-size:28px}
 .m-head .role{color:var(--sub);font-weight:600;margin-top:2px}
 .m-photo{margin:0}
-.m-photo img{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:20px;background:var(--bg-2);animation:fade .4s var(--ease)}
+.m-photo img{display:block;width:100%;height:auto;border-radius:20px;background:var(--bg-2);animation:fade .4s var(--ease)}
 .m-bio{color:var(--text-2);line-height:1.7}
 .m-links{display:flex;gap:8px;flex-wrap:wrap}
+.m-mail{display:inline-block;margin-top:6px;color:var(--blue);font-weight:600;overflow-wrap:anywhere}
+.m-mail:hover{text-decoration:underline}
 .m-pub{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
 .m-pub:last-child{border-bottom:0}
 .m-pub .yr{font-size:13px;font-weight:700;color:var(--blue)}
@@ -116,9 +118,8 @@ function openMember(i){
       <div><h3>${esc(m.name)}</h3><div class="role">${esc(m.position)}</div></div></div>
     ${m.bio ? `<p class="m-bio">${esc(m.bio)}</p>` : ""}
     <div><div class="d-sec">Research interests</div><div class="tags" style="margin-top:10px">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div></div>
-    ${m.email || (m.links && m.links.length) ? `<div class="m-links">
-      ${m.email ? `<button class="btn btn-ghost btn-sm" data-copy="${esc(m.email)}">Copy email</button>` : ""}
-      ${linkButtons(m.links)}</div>` : ""}
+    ${m.email ? `<div><div class="d-sec">Email</div><a class="m-mail" href="mailto:${esc(mailOf(m.email))}">${esc(mailOf(m.email))}</a></div>` : ""}
+    ${m.links && m.links.length ? `<div class="m-links">${linkButtons(m.links)}</div>` : ""}
     <div><div class="d-sec">Publications · ${pubs.length}</div>
       ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.year} · ${p.scope==="international"?"International":"Domestic"}</span><h4>${esc(p.title)}</h4></a>`).join("")
         : `<p style="color:var(--muted);margin-top:8px">No publications yet.</p>`}</div>
