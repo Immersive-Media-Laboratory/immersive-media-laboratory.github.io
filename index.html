@@ -112,9 +112,9 @@ a.stat:hover .lbl::after{opacity:1}
       <h2 class="h2 reveal" data-d="1">Bridging research<br>and real-world impact.</h2>
       <div class="stats">
         <a href="projects.html" class="stat reveal" data-d="1"><div class="num"><span data-count="0" id="nProjects">0</span></div><div class="lbl">Ongoing projects</div></a>
-        <a href="publications.html" class="stat reveal" data-d="2"><div class="num"><span data-count="11">0</span></div><div class="lbl">Publications</div></a>
-        <a href="publications.html" class="stat reveal" data-d="3"><div class="num"><span data-count="3">0</span></div><div class="lbl">TPAMI &amp; TOG papers</div></a>
-        <a href="members.html" class="stat reveal" data-d="4"><div class="num"><span data-count="8">0</span></div><div class="lbl">Lab members</div></a>
+        <a href="publications.html" class="stat reveal" data-d="2"><div class="num"><span data-count="0" id="nPubs">0</span></div><div class="lbl">Publications</div></a>
+        <a href="publications.html" class="stat reveal" data-d="3"><div class="num"><span data-count="0" id="nTop">0</span></div><div class="lbl">TPAMI &amp; TOG papers</div></a>
+        <a href="members.html" class="stat reveal" data-d="4"><div class="num"><span data-count="0" id="nMembers">0</span></div><div class="lbl">Lab members</div></a>
       </div>
     </div>
   </section>
@@ -159,7 +159,12 @@ a.stat:hover .lbl::after{opacity:1}
   <section data-cta style="padding-top:0"></section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 /* hero parallax */
@@ -192,27 +197,31 @@ const AREA_BG = {gen:"linear-gradient(150deg,#2625cd,#3671ef 60%,#70b7f7)", stre
 $("#areas").innerHTML = LAB.areas.map((a,i) => `
   <a href="research.html#${a.id}" class="area reveal" data-d="${i+1}" style="background:${AREA_BG[a.id]}">
     <span class="orb"></span>
-    <div><div class="no">${a.no}</div><h3>${esc(a.name)}</h3><ul>${a.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div><div class="no">${a.no}</div><h3>${esc(a.name)}</h3><ul>${a.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <span class="go">Learn more</span>
   </a>`).join("");
 
-/* ongoing projects (running this year) */
-const NOW = new Date().getFullYear();
-const ongoing = LAB.projects.filter(p => p.s <= NOW && p.e >= NOW);
+/* numbers */
+const ongoing = LAB.projects.filter(p => p.start <= THIS_YEAR && p.end >= THIS_YEAR);
 $("#nProjects").dataset.count = ongoing.length;
+$("#nPubs").dataset.count = LAB.publications.length;
+$("#nTop").dataset.count = LAB.publications.filter(isTopPaper).length;
+$("#nMembers").dataset.count = LAB.members.length + 1;   // + director
+
+/* ongoing projects (running this year) */
 $("#ongoing").innerHTML = ongoing.slice(0,3).map(p => `
   <a href="projects.html" class="mini reveal">
-    <span class="yr">${p.s}${p.e!==p.s?` – ${p.e}`:""} · ${esc(p.a)}</span>
-    <h4>${esc(p.t)}</h4>
+    <span class="yr">${yearRange(p)} · ${esc(p.agency)}</span>
+    <h4>${esc(p.title)}</h4>
   </a>`).join("");
 
 /* latest publications */
 $("#latest").innerHTML = LAB.publications.slice(0,3).map(p => `
-  <a href="publications.html" class="mini reveal"><span class="yr">${p.y} · ${p.k==="j"?"Journal":"Conference"}</span><h4>${esc(p.t)}</h4></a>`).join("");
+  <a href="publications.html" class="mini reveal"><span class="yr">${p.year} · ${p.type==="journal"?"Journal":"Conference"}</span><h4>${esc(p.title)}</h4></a>`).join("");
 
 /* member faces */
-$("#faces").innerHTML = [{n:LAB.director.name, photo:LAB.director.photo, crop:LAB.director.crop}, ...LAB.members].map((m,i) =>
-  `<a href="members.html" class="avatar" title="${esc(m.n)}" style="background:${avatarBg(i)}">${avatarInner(m.n, m.photo, m.crop)}</a>`).join("");
+$("#faces").innerHTML = [LAB.director, ...LAB.members].map((m,i) =>
+  `<a href="members.html" class="avatar" title="${esc(m.name)}" style="background:${avatarBg(i)}">${avatarInner(m.name, m.photo, m.crop)}</a>`).join("");
 </script>
 </body>
 </html>

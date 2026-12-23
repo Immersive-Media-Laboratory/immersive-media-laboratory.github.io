@@ -58,25 +58,30 @@
   <section data-cta></section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 const d = LAB.director;
 $("#card").innerHTML = `
   ${d.photo ? `<figure class="d-photo"><img src="${esc(d.photo)}" alt="${esc(d.name)}" onerror="this.parentNode.remove()"></figure>` : ""}
   <h2>${esc(d.name)}</h2>
-  <div class="role">${esc(d.title)}<br>${esc(d.dept)}<br>Director, Immersive Media Lab</div>
+  <div class="role">${esc(d.title)}<br>${esc(d.department)}<br>Director, Immersive Media Lab</div>
   <dl>
     <div><dt>Office</dt><dd>${esc(d.office)}</dd></div>
     <div><dt>Tel.</dt><dd>${esc(d.tel)}</dd></div>
     <div><dt>Email</dt><dd><button class="copy" data-copy="${d.email}"><span class="mail-text" data-mail="${d.email}"></span>${COPY_ICON}</button></dd></div>
   </dl>`;
-$("#edu").innerHTML = LAB.education.map(e => `<li><span class="yr">${esc(e.y)}</span><div><h4>${esc(e.t)}</h4><p>${esc(e.s)}</p></div></li>`).join("");
-$("#work").innerHTML = LAB.experience.map(e => `<div class="c-item${/Present/.test(e.y)?" now":""}"><div class="yr">${esc(e.y)}</div><h4>${esc(e.t)}</h4><p>${esc(e.s)}</p></div>`).join("");
-$("#led").innerHTML = LAB.projects.filter(p => p.r).map(p => `
-  <div class="pb"><span class="yr">${p.s===p.e?p.s:`${p.s} – ${p.e}`}</span>
-  <div><h4>${esc(p.t)}</h4><span class="badge" style="margin-top:6px">${p.r==="PI"?"Principal Investigator":"Project Lead"}</span><span class="badge gray">${esc(p.a)}</span></div></div>`).join("");
-$("#pubs").innerHTML = LAB.publications.filter(p => p.k === "j" && p.b && p.b.length > 1).map((p,i) => pubRow(p,"",i)).join("");
+$("#edu").innerHTML = LAB.education.map(e => `<li><span class="yr">${esc(e.degree)}</span><div><h4>${esc(e.school)}</h4><p>${esc(e.detail)}</p></div></li>`).join("");
+$("#work").innerHTML = LAB.experience.map(e => `<div class="c-item${/Present/.test(e.period)?" now":""}"><div class="yr">${esc(e.period)}</div><h4>${esc(e.place)}</h4><p>${esc(e.role)}</p></div>`).join("");
+$("#led").innerHTML = LAB.projects.filter(p => p.role).map(p => `
+  <div class="pb"><span class="yr">${yearRange(p)}</span>
+  <div><h4>${esc(p.title)}</h4><span class="badge" style="margin-top:6px">${p.role==="PI"?"Principal Investigator":"Project Lead"}</span><span class="badge gray">${esc(p.agency)}</span></div></div>`).join("");
+$("#pubs").innerHTML = LAB.publications.filter(p => p.type === "journal" && p.badges && p.badges.length > 1).map((p,i) => pubRow(p,"",i)).join("");
 </script>
 </body>
 </html>

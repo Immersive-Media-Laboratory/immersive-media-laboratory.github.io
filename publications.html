@@ -30,8 +30,8 @@
       <div class="tools reveal">
         <div class="row">
           <div class="segs">
-            <div class="seg" id="scopeSeg"><span class="thumb"></span><button class="on" data-s="">All</button><button data-s="intl">International</button><button data-s="dom">Domestic</button></div>
-            <div class="seg" id="kindSeg"><span class="thumb"></span><button class="on" data-k="">All</button><button data-k="j">Journal</button><button data-k="c">Conference</button></div>
+            <div class="seg" id="scopeSeg"><span class="thumb"></span><button class="on" data-s="">All</button><button data-s="international">International</button><button data-s="domestic">Domestic</button></div>
+            <div class="seg" id="kindSeg"><span class="thumb"></span><button class="on" data-k="">All</button><button data-k="journal">Journal</button><button data-k="conference">Conference</button></div>
           </div>
           <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search title, author, venue"></label>
         </div>
@@ -44,28 +44,33 @@
   <section data-cta style="padding-top:0"></section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 const PUBS = LAB.publications;
 $("#sAll").dataset.count = PUBS.length;
-$("#sIntl").dataset.count = PUBS.filter(p => p.scope === "intl").length;
-$("#sDom").dataset.count = PUBS.filter(p => p.scope === "dom").length;
-$("#sTop").dataset.count = PUBS.filter(p => /Pattern Analysis|Transactions on Graphics/.test(p.v)).length;
+$("#sIntl").dataset.count = PUBS.filter(p => p.scope === "international").length;
+$("#sDom").dataset.count = PUBS.filter(p => p.scope === "domestic").length;
+$("#sTop").dataset.count = PUBS.filter(isTopPaper).length;
 
-const F = {scope:"", k:"", q:""};
+const F = {scope:"", type:"", q:""};
 seg($("#scopeSeg"), b => { F.scope = b.dataset.s; render(); });
-seg($("#kindSeg"), b => { F.k = b.dataset.k; render(); });
+seg($("#kindSeg"), b => { F.type = b.dataset.k; render(); });
 $("#q").addEventListener("input", e => { F.q = e.target.value.trim(); render(); });
 
 function render(){
   const q = F.q.toLowerCase();
-  const list = PUBS.filter(p => (!F.scope || p.scope === F.scope) && (!F.k || p.k === F.k) && (!q || (p.t+" "+p.a+" "+p.v).toLowerCase().includes(q)));
+  const list = PUBS.filter(p => (!F.scope || p.scope === F.scope) && (!F.type || p.type === F.type) && (!q || (p.title+" "+p.authors+" "+p.venue).toLowerCase().includes(q)));
   $("#count").textContent = list.length;
   if (!list.length){ $("#pubs").innerHTML = `<div class="empty">No papers found. Try another keyword.</div>`; return; }
   let i = 0;
-  $("#pubs").innerHTML = [...new Set(list.map(p => p.y))].map(y => {
-    const ps = list.filter(p => p.y === y);
+  $("#pubs").innerHTML = [...new Set(list.map(p => p.year))].map(y => {
+    const ps = list.filter(p => p.year === y);
     return `<div class="year-head">${y} <small>${ps.length}</small></div>` + ps.map(p => pubRow(p, F.q, i++)).join("");
   }).join("");
 }

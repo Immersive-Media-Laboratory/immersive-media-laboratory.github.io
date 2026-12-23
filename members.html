@@ -68,15 +68,20 @@
   <section data-cta style="padding-top:0"></section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 const d = LAB.director, M = LAB.members;
-$("#leadCard").innerHTML = `<div class="avatar">${avatarInner(d.name, d.photo, d.crop)}</div><div><h2>${esc(d.name)}</h2><p>${esc(d.title)} · ${esc(d.dept)}</p></div><span class="more">Profile</span>`;
+$("#leadCard").innerHTML = `<div class="avatar">${avatarInner(d.name, d.photo, d.crop)}</div><div><h2>${esc(d.name)}</h2><p>${esc(d.title)} · ${esc(d.department)}</p></div><span class="more">Profile</span>`;
 
-/* position filter — fixed ranks first (shown even when empty), then any other position found in data.js */
+/* position filter — fixed ranks first (shown even when empty), then any other position found in data/members.js */
 const RANKS = ["Ph.D. Student", "Master Student", "Undergraduate Researcher"];
-const positions = [...RANKS, ...new Set(M.map(m => m.r).filter(r => !RANKS.includes(r)))];
+const positions = [...RANKS, ...new Set(M.map(m => m.position).filter(r => !RANKS.includes(r)))];
 $("#posSeg").insertAdjacentHTML("beforeend", `<button class="on" data-r="">All</button>` + positions.map(r => `<button data-r="${esc(r)}">${esc(r)}s</button>`).join(""));
 $("#grid").innerHTML = M.map(memberCard).join("");
 $$("#grid .member").forEach(c => c.style.background = "var(--bg-2)");
@@ -90,32 +95,32 @@ const filter = r => {
 seg($("#posSeg"), b => filter(b.dataset.r)); filter("");
 
 /* alumni list */
-const AL = LAB.alumni || [];
+const AL = LAB.alumni;
 if (AL.length){
   $("#alumniSec").hidden = false;
   $("#alCount").textContent = AL.length;
   $("#alumni").innerHTML = AL.map(a => `<div class="al">
-    <div class="n">${esc(a.n)}</div>
-    <div class="r">${esc(a.r || "")}${a.y ? ` <span>· ${esc(a.y)}</span>` : ""}</div>
-    <div class="now">${esc(a.now || "")}${(a.links||[]).map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)} ↗</a>`).join("")}</div>
+    <div class="n">${esc(a.name)}</div>
+    <div class="r">${esc(a.role || "")}${a.period ? ` <span>· ${esc(a.period)}</span>` : ""}</div>
+    <div class="now">${esc(a.now || "")}${(a.links||[]).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
   </div>`).join("");
 }
 
 /* member detail */
-const pubsOf = name => LAB.publications.filter(p => p.a.toLowerCase().split(/,\s*/).includes(name.toLowerCase()));
+const pubsOf = name => LAB.publications.filter(p => p.authors.toLowerCase().split(/,\s*/).includes(name.toLowerCase()));
 function openMember(i){
-  const m = M[i], pubs = pubsOf(m.n);
+  const m = M[i], pubs = pubsOf(m.name);
   const dlg = openDrawer(`
-    ${m.photo ? `<figure class="m-photo"><img src="${esc(m.photo)}" alt="${esc(m.n)}" onerror="const f=this.parentNode; f.nextElementSibling.querySelector('.avatar').hidden=false; f.remove()"></figure>` : ""}
-    <div class="m-head"><div class="avatar" style="background:${avatarBg(i)}"${m.photo ? " hidden" : ""}>${initials(m.n)}</div>
-      <div><h3>${esc(m.n)}</h3><div class="role">${esc(m.r)}</div></div></div>
+    ${m.photo ? `<figure class="m-photo"><img src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="const f=this.parentNode; f.nextElementSibling.querySelector('.avatar').hidden=false; f.remove()"></figure>` : ""}
+    <div class="m-head"><div class="avatar" style="background:${avatarBg(i)}"${m.photo ? " hidden" : ""}>${initials(m.name)}</div>
+      <div><h3>${esc(m.name)}</h3><div class="role">${esc(m.position)}</div></div></div>
     ${m.bio ? `<p class="m-bio">${esc(m.bio)}</p>` : ""}
-    <div><div class="d-sec">Research interests</div><div class="tags" style="margin-top:10px">${m.k.map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div></div>
+    <div><div class="d-sec">Research interests</div><div class="tags" style="margin-top:10px">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div></div>
     ${m.email || (m.links && m.links.length) ? `<div class="m-links">
       ${m.email ? `<button class="btn btn-ghost btn-sm" data-copy="${esc(m.email)}">Copy email</button>` : ""}
-      ${(m.links||[]).map(l => `<a class="btn btn-ghost btn-sm" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)} ↗</a>`).join("")}</div>` : ""}
+      ${linkButtons(m.links)}</div>` : ""}
     <div><div class="d-sec">Publications · ${pubs.length}</div>
-      ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.y} · ${p.scope==="intl"?"International":"Domestic"}</span><h4>${esc(p.t)}</h4></a>`).join("")
+      ${pubs.length ? pubs.map(p => `<a class="m-pub" href="publications.html"><span class="yr">${p.year} · ${p.scope==="international"?"International":"Domestic"}</span><h4>${esc(p.title)}</h4></a>`).join("")
         : `<p style="color:var(--muted);margin-top:8px">No publications yet.</p>`}</div>
     <div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost" data-nav="-1">← Previous</button><button class="btn btn-ghost" data-nav="1">Next →</button></div>`);
   $$("[data-nav]", dlg).forEach(b => b.onclick = () => openMember((i + +b.dataset.nav + M.length) % M.length));

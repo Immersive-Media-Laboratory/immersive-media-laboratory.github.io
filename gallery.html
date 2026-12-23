@@ -57,20 +57,25 @@
   <div class="lb-thumbs" id="lbThumbs"></div>
 </div></div>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-const G = LAB.gallery.map(a => ({...a, photos:[...(a.photos||[])], y:(a.d.match(/\d{4}/)||[""])[0]}));
+const G = LAB.gallery.map(a => ({...a, photos:[...(a.photos||[])], year:(a.date.match(/\d{4}/)||[""])[0]}));
 function renderAlbums(){
   const shown = new Set($$("#albums .album.in").map(b => b.dataset.i));
   $("#albums").innerHTML = G.map((a,i) => {
     const cover = a.cover || a.photos[0] || "";
     return `
-  <button class="album reveal${shown.has(String(i)) ? " in" : ""}" data-d="${i%3+1}" data-i="${i}" style="background:linear-gradient(150deg,${a.g[0]},${a.g[1]} 55%,${a.g[2]})">
+  <button class="album reveal${shown.has(String(i)) ? " in" : ""}" data-d="${i%3+1}" data-i="${i}" style="background:linear-gradient(150deg,${a.colors[0]},${a.colors[1]} 55%,${a.colors[2]})">
     ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ""}
-    <span class="big">'${esc(a.y.slice(2))}</span>
-    <span class="top"><span>${esc(a.k)}</span><span>${a.photos.length ? `${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}` : ""}</span></span>
-    <div><h2>${esc(a.t)}</h2><div class="meta">${esc(a.d)}<br>${esc(a.p)}</div></div>
+    <span class="big">'${esc(a.year.slice(2))}</span>
+    <span class="top"><span>${esc(a.type)}</span><span>${a.photos.length ? `${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}` : ""}</span></span>
+    <div><h2>${esc(a.title)}</h2><div class="meta">${esc(a.date)}<br>${esc(a.place)}</div></div>
   </button>`;}).join("");
   if (document.readyState !== "loading") observeReveal($("#albums")); // re-render after load: animate the new cards in
 }
@@ -80,7 +85,6 @@ renderAlbums();
    A static site can't list a folder itself: on a local server that shows folder listings
    (python3 -m http.server, Live Server) the list comes from there; otherwise (GitHub Pages,
    a file opened directly) it comes from the GitHub repository, so only pushed photos show up. */
-const REPO = "Immersive-Media-Laboratory/immersive-media-laboratory.github.io", BRANCH = "main";
 const IMG = /\.(jpe?g|png|gif|webp|avif)$/i;
 const byName = (a,b) => a.localeCompare(b, undefined, {numeric:true});
 const dirOf = f => f.replace(/^\.?\/+|\/+$/g, "") + "/";
@@ -100,7 +104,7 @@ async function listGitHub(dir){
     const key = "galleryTree", hit = JSON.parse(sessionStorage.getItem(key) || "null");
     if (hit) tree = hit;
     else {
-      const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+      const r = await fetch(`https://api.github.com/repos/${LAB.repo}/git/trees/${LAB.branch}?recursive=1`);
       if (!r.ok) throw 0;
       tree = (await r.json()).tree.filter(t => t.type === "blob" && IMG.test(t.path)).map(t => t.path);
       sessionStorage.setItem(key, JSON.stringify(tree));
@@ -129,16 +133,16 @@ const lb = $("#lb");
 let album = null, idx = 0;
 function show(n){
   const ph = album.photos;
-  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">Photos for this event are coming soon.</div>`; $("#lbCount").textContent = `${album.d} · ${album.p}`; $("#lbThumbs").innerHTML = ""; return; }
+  if (!ph.length){ $("#lbStage").innerHTML = `<div class="lb-empty">Photos for this event are coming soon.</div>`; $("#lbCount").textContent = `${album.date} · ${album.place}`; $("#lbThumbs").innerHTML = ""; return; }
   idx = (n + ph.length) % ph.length;
-  $("#lbStage").innerHTML = `<button class="lb-nav lb-prev" aria-label="Previous">‹</button><img src="${esc(ph[idx])}" alt="${esc(album.t)} photo ${idx+1}"><button class="lb-nav lb-next" aria-label="Next">›</button>`;
+  $("#lbStage").innerHTML = `<button class="lb-nav lb-prev" aria-label="Previous">‹</button><img src="${esc(ph[idx])}" alt="${esc(album.title)} photo ${idx+1}"><button class="lb-nav lb-next" aria-label="Next">›</button>`;
   $("#lbCount").textContent = `${idx+1} / ${ph.length}`;
   $$("#lbThumbs img").forEach((t,k) => t.classList.toggle("on", k === idx));
   $(".lb-prev").onclick = () => show(idx-1); $(".lb-next").onclick = () => show(idx+1);
 }
 function openAlbum(i){
   album = G[i];
-  $("#lbTitle").textContent = album.t;
+  $("#lbTitle").textContent = album.title;
   $("#lbThumbs").innerHTML = album.photos.map((p,k) => `<img src="${esc(p)}" alt="" data-k="${k}" loading="lazy">`).join("");
   show(0);
   lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden";

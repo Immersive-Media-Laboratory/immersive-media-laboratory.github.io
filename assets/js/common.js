@@ -1,4 +1,26 @@
 /* Shared chrome (nav, footer, toast) and helpers for every page. */
+
+/* A typo in one data file must not take the whole site down: use an empty value for whatever it should
+   have set, and name the file in the console (and on the page when previewing locally). */
+(() => {
+  window.LAB = window.LAB || {};
+  const expected = {
+    "lab.js":          {email:"", repo:"", branch:"main", areas:[]},
+    "director.js":     {director:{name:"", title:"", department:"", office:"", tel:"", email:""}, education:[], experience:[]},
+    "members.js":      {members:[], alumni:[]},
+    "publications.js": {publications:[], boldVenues:[]},
+    "projects.js":     {projects:[], agencies:{}, labSince:0},
+    "gallery.js":      {gallery:[]},
+  };
+  const broken = Object.keys(expected).filter(f => Object.keys(expected[f]).some(k => LAB[k] === undefined));
+  broken.forEach(f => { window.LAB = {...expected[f], ...LAB}; });
+  if (!broken.length) return;
+  const msg = `Couldn't read data/${broken[0]}. Look for a missing comma, quote or bracket (details in the browser console, F12).`;
+  console.error(msg);
+  if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))
+    document.body.insertAdjacentHTML("beforeend", `<div style="position:fixed;inset:auto 16px 16px;z-index:999;padding:14px 18px;border-radius:14px;background:#c8352b;color:#fff;font-weight:600">${msg}</div>`);
+})();
+
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -136,39 +158,53 @@ function chips(el, items, onChange, allLabel="All"){
   });
 }
 
+/* ---------- shared data helpers ---------- */
+const directorName = LAB.director.name.replace(/,.*$/, "");   // without ", Ph.D."
+const THIS_YEAR = new Date().getFullYear();
+const yearRange = p => p.start === p.end ? `${p.start}` : `${p.start} – ${p.end}`;
+const isTopPaper = p => /Pattern Analysis|Transactions on Graphics/.test(p.venue);
+/* links: [{label, url}] */
+const linkButtons = links => (links || []).map(l => `<a class="btn btn-ghost btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+
 /* ---------- publications row ---------- */
-const labNameRe = new RegExp("(" + LAB.labNames.map(n => n.replace(/\s/g,"\\s")).join("|") + ")", "gi");
-const isBoldVenue = v => (LAB.boldVenues || []).some(n => n && v.toLowerCase().includes(n.toLowerCase()));
+/* the director, members and alumni are highlighted in author lists */
+const labNames = [directorName, ...LAB.members.map(m => m.name), ...LAB.alumni.map(a => a.name)].filter(Boolean);
+const labNameRe = new RegExp("(" + labNames.map(n => n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s/g,"\\s")).join("|") + ")", "gi");
+const boldAuthors = html => labNames.length ? html.replace(labNameRe, "<b>$1</b>") : html;
+const isBoldVenue = v => LAB.boldVenues.some(n => n && v.toLowerCase().includes(n.toLowerCase()));
 function hilite(text, q){
   let s = esc(text);
   if (q) s = s.replace(new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>");
   return s;
 }
-/* fig: figure image shown at the left (empty box when missing). Clicking a row opens the paper's detail drawer. */
-const venueHtml = (p, q="") => (p.b||[]).map(b => `<span class="badge ${b.startsWith("Top")?"gold":""}">${esc(b)}</span>`).join("") + (isBoldVenue(p.v) ? `<b>${hilite(p.v,q)}</b>` : hilite(p.v,q));
-const kindLabel = p => `${p.scope==="intl"?"Intl.":"Domestic"} ${p.k==="j"?"Journal":"Conference"}`;
+/* Clicking a row opens the paper itself when it has a doi, otherwise its detail drawer. */
+const doiUrl = d => /^https?:\/\//i.test(d) ? d : "https://doi.org/" + d.replace(/^doi:\s*/i, "");
+const venueHtml = (p, q="") => (p.badges||[]).map(b => `<span class="badge ${b.startsWith("Top")?"gold":""}">${esc(b)}</span>`).join("") + (isBoldVenue(p.venue) ? `<b>${hilite(p.venue,q)}</b>` : hilite(p.venue,q));
+const kindLabel = p => `${p.scope==="international"?"Intl.":"Domestic"} ${p.type==="journal"?"Journal":"Conference"}`;
+const kindBadge = p => `<span class="kind ${p.type==="journal"?"j":"c"}">${kindLabel(p)}</span>`;
 function pubRow(p, q="", i=0){
-  return `<article class="pub" data-pub="${LAB.publications.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.t)} — details" style="animation:fade .5s ${Math.min(i,8)*35}ms var(--ease) both">
-    <div class="fig">${p.fig ? `<img src="${esc(p.fig)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+  const doi = (p.doi || "").trim(), tag = doi ? "a" : "article";
+  const open = doi ? `href="${esc(doiUrl(doi))}" target="_blank" rel="noopener" aria-label="${esc(p.title)} — open paper in a new tab"`
+    : `data-pub="${LAB.publications.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.title)} — details"`;
+  return `<${tag} class="pub" ${open} style="animation:fade .5s ${Math.min(i,8)*35}ms var(--ease) both">
+    <div class="fig">${p.figure ? `<img src="${esc(p.figure)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
     <div>
-      <h4>${hilite(p.t,q)}</h4>
-      <div class="au">${hilite(p.a,q).replace(labNameRe, "<b>$1</b>")}</div>
+      <h4>${hilite(p.title,q)}</h4>
+      <div class="au">${boldAuthors(hilite(p.authors,q))}</div>
       <div class="ve">${venueHtml(p,q)}</div>
     </div>
-    <span class="kind ${p.k}">${kindLabel(p)}</span>
-  </article>`;
+    ${kindBadge(p)}
+  </${tag}>`;
 }
-/* paper detail. Optional fields: abs (abstract), links: [{l:"Paper", u:"https://..."}, {l:"Code", u:"..."}] */
 function openPub(p){
-  const links = [...(p.links||[]), ...(p.u ? [{l:"Link", u:p.u}] : [])];
   openDrawer(`<div class="p-detail">
-    ${p.fig ? `<figure class="p-fig"><img src="${esc(p.fig)}" alt="${esc(p.t)} figure" onerror="this.parentNode.remove()"></figure>` : ""}
-    <div><span class="kind ${p.k}">${kindLabel(p)}</span><span class="p-yr">${p.y}</span></div>
-    <div class="p-head"><h3>${esc(p.t)}</h3>
-      <div class="p-au">${esc(p.a).replace(labNameRe, "<b>$1</b>")}</div>
+    ${p.figure ? `<figure class="p-fig"><img src="${esc(p.figure)}" alt="${esc(p.title)} figure" onerror="this.parentNode.remove()"></figure>` : ""}
+    <div>${kindBadge(p)}<span class="p-yr">${p.year}</span></div>
+    <div class="p-head"><h3>${esc(p.title)}</h3>
+      <div class="p-au">${boldAuthors(esc(p.authors))}</div>
       <div class="p-ve">${venueHtml(p)}</div></div>
-    ${p.abs ? `<div><div class="d-sec">Abstract</div><p class="p-abs">${esc(p.abs)}</p></div>` : ""}
-    ${links.length ? `<div class="p-links">${links.map(l => `<a class="btn btn-ghost btn-sm" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)} ↗</a>`).join("")}</div>` : ""}
+    ${p.abstract ? `<div><div class="d-sec">Abstract</div><p class="p-abs">${esc(p.abstract)}</p></div>` : ""}
+    ${p.links && p.links.length ? `<div class="p-links">${linkButtons(p.links)}</div>` : ""}
   </div>`);
 }
 document.addEventListener("click", e => { const r = e.target.closest(".pub[data-pub]"); if (r) openPub(LAB.publications[+r.dataset.pub]); });
@@ -176,10 +212,10 @@ document.addEventListener("keydown", e => { const r = e.target.closest?.(".pub[d
 
 /* ---------- member card + tilt ---------- */
 function memberCard(m, i){
-  return `<button class="member reveal" data-d="${i%4}" data-i="${i}" data-r="${esc(m.r)}" aria-label="${esc(m.n)} — details">
-    <div class="avatar" style="background:${avatarBg(i)}">${avatarInner(m.n, m.photo, m.crop)}</div>
-    <h4>${esc(m.n)}</h4><div class="role">${esc(m.r)}</div>
-    <div class="tags">${m.k.map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div>
+  return `<button class="member reveal" data-d="${i%4}" data-i="${i}" data-r="${esc(m.position)}" aria-label="${esc(m.name)} — details">
+    <div class="avatar" style="background:${avatarBg(i)}">${avatarInner(m.name, m.photo, m.crop)}</div>
+    <h4>${esc(m.name)}</h4><div class="role">${esc(m.position)}</div>
+    <div class="tags">${(m.interests||[]).map(k => `<span class="tag">${esc(k)}</span>`).join("")}</div>
   </button>`;
 }
 function tilt(cards){

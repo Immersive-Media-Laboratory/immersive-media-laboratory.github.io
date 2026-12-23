@@ -1,78 +1,141 @@
 # IMM Lab website
 
-빌드·서버 없는 정적 사이트예요. 폴더 전체를 그대로 올리면 끝.
+세종대학교 Immersive Media Lab 홈페이지예요. 빌드나 서버가 없는 정적 사이트라, `main`에 push하면 1분 안팎으로 반영돼요.
 
-```
-index.html           Home
-research.html        Research (3D splat / streaming / 360° 인터랙티브 비주얼)
-director.html        Director
-projects.html        Projects (연구실 과제, 진행/완료 구분 + 상세 패널)
-publications.html    Publications (figure 목록 + 상세 패널)
-members.html         Members
-gallery.html         Gallery (폴더 단위 앨범 + 사진 보기 창)
-blog.html            Blog 목록 (Lab Life / Research)
-post.html            Blog 글 보기 (post.html?id=글id)
-write.html           ★ 블로그 글쓰기 도구 (GitHub에 바로 저장, 메뉴에는 없음)
-posts/*.md           블로그 글 (Markdown)
-posts/index.json     블로그 글 목록 (write.html이 자동 관리)
-join.html            Join us + Contact
-assets/css/style.css 공통 스타일
-assets/js/data.js    ★ 모든 내용 데이터 (여기만 고치면 전 페이지 반영)
-assets/js/common.js  공통 내비·푸터·토스트·헬퍼
-assets/logo*.svg     로고
+**사이트:** https://immersive-media-laboratory.github.io/
+
+## 무엇을 고치고 싶나요?
+
+| 고칠 내용 | 파일 |
+|---|---|
+| 멤버, 졸업생 | [`data/members.js`](data/members.js) |
+| 논문 | [`data/publications.js`](data/publications.js) |
+| 연구 과제, 지원 기관 | [`data/projects.js`](data/projects.js) |
+| 갤러리 앨범 | [`data/gallery.js`](data/gallery.js) |
+| 교수님 프로필, 학력, 경력 | [`data/director.js`](data/director.js) |
+| 연구실 이메일, 연구 분야 | [`data/lab.js`](data/lab.js) |
+| 블로그 글 | 사이트의 [`write.html`](https://immersive-media-laboratory.github.io/write.html)에서 작성 ([아래](#블로그-글-쓰기) 참고) |
+
+**각 파일 맨 위에 작성법과 복사해서 쓸 견본이 있어요.** 고친 내용은 관련된 모든 페이지에 함께 반영돼요.
+
+### 고치는 순서
+1. `git pull`로 최신 상태 받기 (웹에서 쓴 블로그 글도 커밋으로 올라오기 때문)
+2. 위 표의 파일 수정
+3. [로컬에서 확인](#로컬에서-미리보기)
+4. 커밋하고 push
+
+> 고친 뒤 목록이 비어 보이면 쉼표나 따옴표가 빠진 거예요. 로컬에서 열면 어느 파일이 문제인지 화면 아래에 빨간색으로 알려줘요.
+
+## 자주 하는 작업
+
+### 멤버 추가
+1. 사진을 `assets/photos/members/`에 넣기 (비율은 상관없음)
+2. `data/members.js`의 `LAB.members`에 추가
+   ```js
+   {
+     name: "Gildong Hong",
+     position: "Master Student",
+     photo: "assets/photos/members/gdhong.jpg",
+     interests: ["3D Reconstruction", "XR"],
+   },
+   ```
+3. 원형 사진의 위치를 맞추려면 `photo-crop.html`에서 영역을 고르고, 나온 두 줄을 붙여넣기
+
+졸업하면 `LAB.members`에서 지우고 `LAB.alumni`로 옮기면 돼요.
+
+### 논문 추가
+1. 대표 그림을 `assets/photos/papers/`에 넣기
+2. `data/publications.js`의 `LAB.publications` 맨 위에 추가
+   ```js
+   {
+     title: "논문 제목",
+     authors: "Gildong Hong, Seunghwa Jeong",
+     venue: "Korea Computer Graphics Society, 2026",
+     year: 2026,
+     type: "conference",      // "journal" | "conference"
+     scope: "domestic",       // "international" | "domestic"
+     area: "gen",             // "gen" | "stream" | "play"
+     figure: "assets/photos/papers/2026kcgs-3.png",
+     doi: "10.1109/...",      // 선택
+   },
+   ```
+
+`doi`가 있으면 눌렀을 때 논문 페이지가 새 탭으로 열리고, 없으면 상세 창이 열려요.
+
+### 과제 추가
+`data/projects.js`의 `LAB.projects` 맨 위에 추가해요.
+```js
+{
+  title: "과제명",
+  agency: "NRF",
+  start: 2026,
+  end: 2028,
+  role: "PI",                 // 교수님 역할 "PI" | "Lead". 없으면 줄을 빼기
+},
 ```
 
-## 내용 수정
-`assets/js/data.js`만 고치면 돼요 (projects, publications, members, gallery 등).
-- 프로젝트: `projects`에 한 줄씩 추가 (예: `{s:2026, e:2028, a:"NRF", r:"PI", t:"과제명"},`)
-  - `s`/`e` 시작·종료 연도, `a` 지원 기관 약자, `t` 과제명, `r` 교수님 역할(`"PI"`/`"Lead"`/`""`)
-  - **Projects**: 연구실 과제(2024년 이후 시작)만 표시. 종료 연도가 지나면 Ongoing에서 Completed로 자동 이동하고, 해당 과제가 없는 구분은 숨김. 역할은 표시 안 함
-  - **Director**: 교수님 개인 이력. 시작 연도와 관계없이 `r`이 있는 과제를 모두 표시
-  - **Home**: 올해 진행 중인 과제 수와 위에서부터 3개
-  - 새 기관이면 `data.js`의 `agencies`에 정식 이름, `projects.html`의 `AG_COLOR`에 색을 추가
-  - 연구실 과제의 기준 연도는 `projects.html`의 `LAB_SINCE`
-- 논문: `k`는 `"j"`/`"c"`, `scope`는 `"intl"`(국제)/`"dom"`(국내), `area`는 Research 페이지 분류
-  - `fig`: 목록에서 제목 왼쪽에 나오는 figure 경로 (예: `assets/photos/papers/2027wacv.png`). 4:3 박스에 꽉 차게 잘려서 표시, 비워두면 빈 박스
-  - 논문을 누르면 상세 패널이 열림 (figure 원본 비율, 제목·저자·학회). 선택 입력: `abs`(초록), `links`(버튼, 예: `[{l:"Paper", u:"https://..."}, {l:"Code", u:"..."}]`)
-  - 특정 학회 볼드: `boldVenues`에 학회 이름을 넣으면 학회명(`v`)에 그 이름이 들어간 논문의 학회명 줄이 굵게 표시 (대소문자 무시, 예: `["WACV", "CVPR"]`)
-- 멤버 프로필 사진: `assets/photos/members/`에 넣고 해당 멤버(또는 director)의 `photo`에 경로 입력. 비워두면 이니셜 표시
-- 원형 crop 영역: `photo-crop.html`을 열어 멤버·사진 선택 → 드래그/확대로 영역 지정 → 나온 한 줄을 `data.js`에 붙여넣기 (상세 화면은 원본 비율로 표시)
-- 멤버 상세: `bio`, `email`, `links` 선택 입력 (카드 클릭 시 표시)
-- 졸업생: `alumni`에 추가하면 Members 페이지 맨 아래 Alumni 목록에 표시 (비어 있으면 섹션 숨김)
-  - `n` 이름, `r` 랩에서의 과정(예: `"M.S."`, `"Undergraduate Researcher"`), `y` 기간(예: `"2023 – 2025"`)
-  - 선택: `now` 현재 소속, `links` (예: `[{l:"LinkedIn", u:"https://..."}]`)
-  - 멤버가 졸업하면 `members`에서 지우고 `alumni`로 옮기면 됨
-- 갤러리: 앨범마다 `assets/photos/gallery/` 아래에 폴더를 만들어 사진을 넣고 `folder`에 그 폴더 경로 입력 (예: `folder:"assets/photos/gallery/kcgs2025"`)
-  - 폴더 안 사진(jpg, jpeg, png, gif, webp, avif)이 파일 이름순으로 전부 표시됨 → `01.jpg`, `02.jpg`처럼 번호로 이름 붙이면 순서 지정 가능
-  - `cover`(대표 사진)는 선택. 비워두면 폴더의 첫 사진
-  - `photos`에 경로를 따로 적으면 폴더 사진 앞에 추가됨
-  - 정적 사이트라 폴더 목록을 직접 못 읽어서, 배포된 사이트(GitHub Pages)는 GitHub 저장소의 파일 목록을 씀 → **push한 사진만 보임**. 로컬 서버(`python3 -m http.server`, Live Server)에서는 폴더를 바로 읽어서 push 전 사진도 보임
-  - 사진 창은 화면 가운데 박스로 뜨고, 큰 사진은 비율을 유지한 채 박스에 맞게 줄어듦. 박스 바깥을 클릭하거나 Esc를 누르면 닫힘
+| 페이지 | 표시되는 과제 |
+|---|---|
+| Projects | 2024년 이후 시작한 연구실 과제. 종료 연도가 지나면 Completed로 자동 이동 |
+| Director | `role`이 있는 과제 전부 (교수님 개인 이력) |
+| Home | 올해 진행 중인 과제 중 위에서 3개 |
+
+### 갤러리 앨범 추가
+1. `assets/photos/gallery/` 아래에 폴더를 만들고 사진 넣기 (`01.jpg`, `02.jpg`처럼 이름 붙이면 그 순서대로 표시)
+2. `data/gallery.js`의 `LAB.gallery` 맨 위에 추가
+   ```js
+   {
+     title: "KCGS 2027",
+     type: "Conference",
+     date: "Jul 5 – 8, 2027",
+     place: "Jeju, Korea",
+     folder: "assets/photos/gallery/kcgs2027",
+     colors: ["#2625cd", "#3671ef", "#70b7f7"],
+   },
+   ```
+
+폴더 안의 사진은 자동으로 모두 나와요. 다만 배포된 사이트는 GitHub의 파일 목록을 읽기 때문에 **push한 사진만 보여요.**
 
 ## 블로그 글 쓰기
-1. 배포된 사이트의 `write.html` 열기 (메뉴에는 없음. `blog.html?drafts`의 **Write a post**로도 이동 가능)
-2. 처음 한 번 GitHub 토큰 연결 (토큰은 그 브라우저에만 저장되고 GitHub로만 전송됨)
-3. 제목·본문 작성 (오른쪽에 실시간 미리보기). 사진은 끌어다 놓거나 붙여넣기
-4. **Publish** 또는 **Save draft** → 글·목록·사진이 커밋 1개로 저장소에 올라가고 사이트는 1분 안팎에 갱신됨
-- 이미 쓴 글은 write.html 위쪽 메뉴에서 골라 수정. draft는 `blog.html?drafts`에서 볼 수 있음
-- draft도 저장소와 `posts/index.json`에 올라가므로 공개 저장소면 누구나 읽을 수 있음
-- 직접 고칠 때: 글 목록은 `posts/index.json` (`id`, `t` 제목, `d` 날짜, `cat`, `author`, `excerpt`, `tags`, `cover`, `draft`)
-- 글은 fetch로 불러오므로 파일 더블클릭(file://)이 아니라 로컬 서버나 GitHub Pages에서 봐야 해요
-- 웹에서 글을 쓰면 원격 저장소가 앞서가므로, 로컬에서 작업하기 전에 `git pull`
 
-### 토큰과 권한
-- 글 쓰는 사람의 GitHub 계정에 저장소 쓰기 권한이 있어야 함
-- **저장소 소유자, 조직 멤버**: fine-grained 토큰 (이 저장소만, Contents 쓰기)
-- **개인 계정 저장소의 협업자**: fine-grained 토큰을 쓸 수 없어 classic 토큰(`repo` 권한)이 필요함. 이 토큰은 본인의 다른 저장소에도 접근 가능
-- 저장소를 GitHub 조직으로 옮기면 멤버 모두 fine-grained 토큰을 쓸 수 있음. 저장소가 옮겨지거나 이름이 바뀌면 `write.html`과 `gallery.html` 위쪽의 `REPO` 값을 수정
-- 사이트 주소: https://immersive-media-laboratory.github.io/ (저장소 이름이 `조직명.github.io`라서 루트 주소로 서비스됨)
+1. [`write.html`](https://immersive-media-laboratory.github.io/write.html) 열기 (메뉴에는 없음)
+2. 처음 한 번 GitHub 토큰 연결 ([토큰 만들기](#글쓰기-토큰))
+3. 글 작성. 사진은 끌어다 놓거나 붙여넣기
+4. **Publish**로 공개하거나 **Save draft**로 임시 저장
 
-## 로컬 미리보기
+- 이미 쓴 글은 `write.html` 위쪽 메뉴에서 골라 수정해요.
+- 임시 저장한 글은 [`blog.html?drafts`](https://immersive-media-laboratory.github.io/blog.html?drafts)에서 볼 수 있어요.
+- **임시 저장한 글도 공개 저장소에 올라가서 누구나 읽을 수 있어요.** 민감한 내용은 쓰지 마세요.
+- `write.html`은 로컬에서 열어도 실제 사이트에 바로 저장돼요.
+
+### 글쓰기 토큰
+저장소 쓰기 권한이 있는 GitHub 계정이 필요해요. `write.html`의 링크를 누르면 필요한 설정이 채워진 **fine-grained 토큰** 만들기 화면이 열려요. **Repository access**에서 이 저장소만 고르면 돼요.
+
+- 조직 설정에 따라 관리자의 승인이 필요할 수 있어요.
+- 토큰은 그 브라우저에만 저장돼요. 공용 PC에서는 쓴 뒤 **Disconnect**를 누르세요.
+
+## 로컬에서 미리보기
+
+프로젝트 폴더에서 실행하고 http://localhost:5173 을 열어요.
 ```
 python3 -m http.server 5173
 ```
-→ `http://localhost:5173` 접속. 파일 더블클릭(file://)으로 열면 블로그 글과 갤러리 폴더 사진이 제대로 안 나와요
+Python이 없으면 VS Code의 Live Server 확장을 써도 돼요. 파일을 더블클릭해서 열면 블로그 글과 갤러리 사진이 제대로 안 나와요.
 
-## 배포 (택1)
-- **GitHub Pages**: 저장소에 push → Settings › Pages › Branch `main` / root
-- **Netlify / Cloudflare Pages**: 폴더 드래그 앤 드롭 (빌드 명령 없음)
+## 폴더 구조
+
+```
+*.html                페이지 (메뉴의 각 탭)
+  write.html          블로그 글쓰기 (메뉴에 없음)
+  photo-crop.html     원형 프로필 사진 영역 고르기 (메뉴에 없음)
+data/                 사이트 내용 ← 보통 여기만 고치면 돼요
+posts/                블로그 글(.md)과 글 목록(index.json). write.html이 관리
+assets/
+  photos/             사진 (members, papers, gallery, blog)
+  css/                style.css 공통 스타일, prose.css 블로그 본문
+  js/                 common.js 메뉴·푸터·공통 기능, blog.js 블로그
+  logo*.svg           로고
+intranet/             /intranet 주소를 연구실 인트라넷으로 연결
+```
+
+저장소 이름이나 위치가 바뀌면 `data/lab.js`의 `repo`를 고쳐주세요. 글쓰기 페이지와 갤러리가 이 값을 써요.

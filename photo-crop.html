@@ -37,7 +37,7 @@ pre{background:var(--ink);color:#e6edf7;border-radius:16px;padding:18px 20px;fon
   <section class="page-head"><div class="wrap"><h1>Photo Crop</h1></div></section>
   <section style="padding-block:24px 120px">
     <div class="wrap">
-      <p class="hint">Pick a member and a photo, then drag and zoom inside the circle. Copy the line below into <code>assets/js/data.js</code>. The photo stays on your computer — nothing is uploaded.</p>
+      <p class="hint">Pick a member and a photo, then drag and zoom inside the circle. Copy the lines below into <code id="target">data/members.js</code>. The photo stays on your computer — nothing is uploaded.</p>
       <div class="crop">
         <div class="stage-wrap">
           <div class="avatar stage empty" id="stage"></div>
@@ -54,9 +54,9 @@ pre{background:var(--ink);color:#e6edf7;border-radius:16px;padding:18px 20px;fon
           </div>
           <div class="field"><label for="path">Path in the site (save the photo here)</label><input type="text" id="path" spellcheck="false"></div>
           <div class="field">
-            <label>Paste into data.js</label>
+            <label>Paste into the data file</label>
             <pre id="out"></pre>
-            <div class="btn-row" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="copy">Copy line</button></div>
+            <div class="btn-row" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="copy">Copy</button></div>
           </div>
           <p class="hint">Avatars use the circle crop. The profile detail view shows the full photo at its original aspect ratio.</p>
         </div>
@@ -65,11 +65,16 @@ pre{background:var(--ink);color:#e6edf7;border-radius:16px;padding:18px 20px;fon
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-const people = [{key:"director", n:LAB.director.name.replace(/,.*$/,""), photo:LAB.director.photo, crop:LAB.director.crop}, ...LAB.members.map((m,i) => ({key:"m"+i, ...m}))];
-$("#who").innerHTML = people.map((p,i) => `<option value="${i}">${esc(p.n)}${p.key==="director"?" (Director)":""}</option>`).join("");
+const people = [{...LAB.director, name:directorName, file:"data/director.js"}, ...LAB.members.map(m => ({...m, file:"data/members.js"}))];
+$("#who").innerHTML = people.map((p,i) => `<option value="${i}">${esc(p.name)}${i===0?" (Director)":""}</option>`).join("");
 
 const stage = $("#stage");
 let person, src = "", nat = null, crop = {x:.5, y:.5, s:1};
@@ -79,9 +84,9 @@ const fmt = v => +v.toFixed(3);
 function draw(){
   const sizes = [96, 64, 40];
   const img = s => src ? `<img src="${esc(src)}" alt="" data-crop="${esc(JSON.stringify(crop))}" onload="fitCrop(this)">` : "";
-  stage.innerHTML = initials(person.n) + img();
+  stage.innerHTML = initials(person.name) + img();
   stage.classList.toggle("empty", !src);
-  $("#previews").innerHTML = sizes.map(s => `<div><div class="avatar" style="width:${s}px;height:${s}px;font-size:${s/3}px">${initials(person.n)}${img()}</div><small>${s}px</small></div>`).join("");
+  $("#previews").innerHTML = sizes.map(s => `<div><div class="avatar" style="width:${s}px;height:${s}px;font-size:${s/3}px">${initials(person.name)}${img()}</div><small>${s}px</small></div>`).join("");
   update();
 }
 /* crop changed: re-fit the existing images and refresh the output (no re-render, so no flicker) */
@@ -89,10 +94,8 @@ function update(){
   $$(".crop .avatar img").forEach(im => { im.dataset.crop = JSON.stringify(crop); fitCrop(im); });
   $("#zoom").value = 1 / crop.s; $("#zv").textContent = (1 / crop.s).toFixed(2) + "×";
   const path = $("#path").value.trim();
-  const line = person.key === "director"
-    ? `photo: "${path}",\ncrop: {x:${fmt(crop.x)}, y:${fmt(crop.y)}, s:${fmt(crop.s)}},`
-    : `photo:"${path}", crop:{x:${fmt(crop.x)}, y:${fmt(crop.y)}, s:${fmt(crop.s)}},`;
-  $("#out").textContent = (person.key === "director" ? "// inside director: { ... }\n" : `// in the "${person.n}" entry of members\n`) + line;
+  $("#target").textContent = person.file;
+  $("#out").textContent = `// ${person.file} → "${person.name}"\nphoto: "${path}",\ncrop: {x: ${fmt(crop.x)}, y: ${fmt(crop.y)}, s: ${fmt(crop.s)}},`;
 }
 /* keep the circle inside the image */
 function clampCrop(){
@@ -114,7 +117,7 @@ function pick(i){
   person = people[i];
   crop = {x:.5, y:.5, s:1, ...(person.crop || {})};
   if (person.photo) load(person.photo, person.photo);
-  else { src = ""; nat = null; $("#path").value = `assets/photos/members/${slug(person.n)}.jpg`; draw(); }
+  else { src = ""; nat = null; $("#path").value = `assets/photos/members/${slug(person.name)}.jpg`; draw(); }
 }
 $("#who").addEventListener("change", e => pick(+e.target.value));
 
@@ -146,7 +149,7 @@ const setZoom = z => { crop.s = 1 / clamp(z, 1, 5); clampCrop(); update(); };
 $("#zoom").addEventListener("input", e => setZoom(+e.target.value));
 stage.addEventListener("wheel", e => { if (!nat) return; e.preventDefault(); setZoom(1 / crop.s * (e.deltaY < 0 ? 1.06 : 1/1.06)); }, {passive:false});
 $("#reset").onclick = () => { crop = {x:.5, y:.5, s:1}; clampCrop(); update(); };
-$("#copy").onclick = async () => { const t = $("#out").textContent.split("\n").slice(1).join("\n"); toast(await copyText(t) ? "Copied — paste it into data.js" : "Copy failed"); };
+$("#copy").onclick = async () => { const t = $("#out").textContent.split("\n").slice(1).join("\n"); toast(await copyText(t) ? `Copied — paste it into ${person.file}` : "Copy failed"); };
 
 pick(0);
 </script>

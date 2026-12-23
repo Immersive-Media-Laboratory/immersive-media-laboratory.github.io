@@ -40,16 +40,19 @@
 
 
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-/* only the lab's own projects; earlier ones stay in data.js for the Director page */
-const LAB_SINCE = 2024, NOW = new Date().getFullYear();
-const P = LAB.projects.filter(p => p.s >= LAB_SINCE).map((p,i) => ({...p, i}));
-const done = p => p.e < NOW;
-const AG_COLOR = {KOCCA:"#3671ef", NRF:"#2625cd", ETRI:"#2bb3a6", IITP:"#70b7f7", NIA:"#e59cbf", NIPA:"#f2a14a", KOFIC:"#8b5cf6"};
-const Y0 = Math.min(...P.map(p => p.s)), Y1 = Math.max(...P.map(p => p.e)) + 1, YEARS = Y1 - Y0;
-const period = p => p.s === p.e ? `${p.s}` : `${p.s} – ${p.e}`;
+/* only the lab's own projects; earlier ones are for the Director page */
+const P = LAB.projects.filter(p => p.start >= LAB.labSince).map((p,i) => ({...p, i}));
+const done = p => p.end < THIS_YEAR;
+const agency = p => LAB.agencies[p.agency] || {name:"", color:"var(--muted)"};
+const Y0 = Math.min(...P.map(p => p.start)), Y1 = Math.max(...P.map(p => p.end)) + 1, YEARS = Y1 - Y0;
 
 /* a group with no projects is left out */
 const groups = [["Ongoing", P.filter(p => !done(p))], ["Completed", P.filter(done)]];
@@ -57,24 +60,24 @@ $("#list").innerHTML = groups.filter(([,l]) => l.length).map(([name, l]) => `
   <div class="p-group"><h2 class="reveal">${name} <small>${l.length}</small></h2>
     <div class="p-grid">${l.map((p,k) => `
       <button class="p-card reveal" data-d="${k%2+1}" data-i="${p.i}">
-        <span class="stripe" style="background:${AG_COLOR[p.a]}"></span>
-        <span class="yr">${period(p)}</span>
-        <h3>${esc(p.t)}</h3>
-        <div class="meta"><span class="badge gray">${esc(p.a)}</span></div>
+        <span class="stripe" style="background:${agency(p).color}"></span>
+        <span class="yr">${yearRange(p)}</span>
+        <h3>${esc(p.title)}</h3>
+        <div class="meta"><span class="badge gray">${esc(p.agency)}</span></div>
       </button>`).join("")}</div></div>`).join("");
 
 function openDetail(i){
-  const p = P[i], dur = p.e - p.s + 1;
+  const p = P[i], dur = p.end - p.start + 1;
   const d = openDrawer(`
-    <div>${done(p) ? '<span class="badge gray">Completed</span>' : '<span class="badge green">Ongoing</span>'}<span class="badge gray">${esc(p.a)}</span></div>
-    <h3 style="margin-top:12px">${esc(p.t)}</h3>
+    <div>${done(p) ? '<span class="badge gray">Completed</span>' : '<span class="badge green">Ongoing</span>'}<span class="badge gray">${esc(p.agency)}</span></div>
+    <h3 style="margin-top:12px">${esc(p.title)}</h3>
     <div style="margin-top:20px">
-      <div class="d-span"><i style="left:${(p.s-Y0)/YEARS*100}%;width:${dur/YEARS*100}%;background:${AG_COLOR[p.a]}"></i></div>
+      <div class="d-span"><i style="left:${(p.start-Y0)/YEARS*100}%;width:${dur/YEARS*100}%;background:${agency(p).color}"></i></div>
       <div class="d-span-lbl"><span>${Y0}</span><span>${Y1-1}</span></div>
     </div>
     <dl class="d-kv" style="margin-top:20px">
-      <div><dt>Period</dt><dd>${period(p)} · ${dur} yr${dur>1?"s":""}</dd></div>
-      <div><dt>Funding</dt><dd>${esc(p.a)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(LAB.agencies[p.a]||"")}</span></dd></div>
+      <div><dt>Period</dt><dd>${yearRange(p)} · ${dur} yr${dur>1?"s":""}</dd></div>
+      <div><dt>Funding</dt><dd>${esc(p.agency)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(agency(p).name)}</span></dd></div>
     </dl>
     <div class="btn-row" style="margin-top:24px">
       <button class="btn btn-ghost" data-nav="-1">← Previous</button><button class="btn btn-ghost" data-nav="1">Next →</button>

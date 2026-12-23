@@ -114,14 +114,19 @@
   <section data-cta></section>
 </main>
 
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 /* related publications under each area */
 $$(".rel").forEach(el => {
   const list = LAB.publications.filter(p => p.area === el.dataset.area);
   el.innerHTML = `<div class="t">Related publications · ${list.length}</div>` +
-    list.map(p => `<a href="publications.html"><span>${p.y}</span>${esc(p.t)}</a>`).join("");
+    list.map(p => `<a href="publications.html"><span>${p.year}</span>${esc(p.title)}</a>`).join("");
 });
 
 /* sticky steps */

@@ -140,12 +140,16 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
-<script src="assets/js/data.js"></script>
+<script src="data/lab.js"></script>
+<script src="data/director.js"></script>
+<script src="data/members.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/projects.js"></script>
+<script src="data/gallery.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/blog.js"></script>
 <script>
-/* The site's repository. Change these if it moves. */
-const REPO = "Immersive-Media-Laboratory/immersive-media-laboratory.github.io", BRANCH = "main";
+const REPO = LAB.repo, BRANCH = LAB.branch;   // set in data/lab.js
 
 const INDEX = "posts/index.json", IMG_DIR = "assets/photos/blog";
 const MAX_SIDE = 1600, KEEP_BYTES = 500 * 1024;   // smaller photos are kept as they are
@@ -271,7 +275,7 @@ const dropPhoto = path => { pending.delete(path); return idb("readwrite", s => s
 
 /* ---------- form ---------- */
 F.cat.innerHTML = Object.keys(CAT_STYLE).map(c => `<option>${esc(c)}</option>`).join("");
-$("#people").innerHTML = ["IMM Lab", LAB.director.name.replace(/,.*$/, ""), ...LAB.members.map(m => m.n)].map(n => `<option value="${esc(n)}">`).join("");
+$("#people").innerHTML = ["IMM Lab", directorName, ...LAB.members.map(m => m.name)].map(n => `<option value="${esc(n)}">`).join("");
 
 function fillPicker(){
   $("#pick").innerHTML = `<option value="">+ New post</option>` + posts.slice().sort((a,b) => b.d.localeCompare(a.d))

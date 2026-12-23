@@ -36,8 +36,8 @@ function authorAvatar(name, size=32){
   const dir = LAB.director;
   if (key && dir.name.toLowerCase().startsWith(key))
     return `<span class="avatar" style="${box};background:linear-gradient(135deg,var(--blue-deep),var(--blue) 50%,var(--cyan))">${avatarInner(dir.name, dir.photo, dir.crop)}</span>`;
-  const i = LAB.members.findIndex(m => m.n.toLowerCase() === key);
-  if (i >= 0) return `<span class="avatar" style="${box};background:${avatarBg(i)}">${avatarInner(LAB.members[i].n, LAB.members[i].photo, LAB.members[i].crop)}</span>`;
+  const i = LAB.members.findIndex(m => m.name.toLowerCase() === key);
+  if (i >= 0) return `<span class="avatar" style="${box};background:${avatarBg(i)}">${avatarInner(LAB.members[i].name, LAB.members[i].photo, LAB.members[i].crop)}</span>`;
   return `<span class="avatar" style="${box};background:var(--bg-2)"><img src="assets/logo-mark.svg" alt="" style="opacity:1;inset:18%;width:64%;height:64%"></span>`;
 }
 const byline = (p, size) => `<span class="byline">${authorAvatar(p.author, size)}<span><b>${esc(p.author || "IMM Lab")}</b><span>${fmtDate(p.d)}</span></span></span>`;
