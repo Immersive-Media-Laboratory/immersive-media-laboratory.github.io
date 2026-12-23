@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · IMM Lab</title>
-<meta name="description" content="Research projects of the Immersive Media Lab, Sejong University — from VR platforms to real-time 4D neural streaming.">
+<meta name="description" content="Research projects of the Immersive Media Lab, Sejong University.">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-.p-group{margin-top:48px}
+.p-group+.p-group{margin-top:48px}
 .p-group h2{font-size:24px;font-weight:800;letter-spacing:-.02em;display:flex;gap:8px;align-items:baseline}
 .p-group h2 small{font-size:15px;color:var(--muted)}
 .p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
@@ -31,12 +31,6 @@
 
   <section style="padding-block:40px 120px">
     <div class="wrap">
-      <div class="stats" style="margin-top:0">
-        <div class="stat reveal" data-d="1"><div class="num"><span data-count="0" id="sTotal">0</span></div><div class="lbl">Projects in total</div></div>
-        <div class="stat reveal" data-d="2"><div class="num"><span data-count="0" id="sOngoing">0</span></div><div class="lbl">Ongoing now</div></div>
-        <div class="stat reveal" data-d="3"><div class="num"><span data-count="0" id="sLed">0</span></div><div class="lbl">Led as PI or Project Lead</div></div>
-        <div class="stat reveal" data-d="4"><div class="num"><span data-count="0" id="sAg">0</span></div><div class="lbl">Funding agencies</div></div>
-      </div>
       <div id="list"></div>
     </div>
   </section>
@@ -49,21 +43,16 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
-const P = LAB.projects.map((p,i) => ({...p, i}));
+/* only the lab's own projects; earlier ones stay in data.js for the Director page */
+const LAB_SINCE = 2024, NOW = new Date().getFullYear();
+const P = LAB.projects.filter(p => p.s >= LAB_SINCE).map((p,i) => ({...p, i}));
+const done = p => p.e < NOW;
 const AG_COLOR = {KOCCA:"#3671ef", NRF:"#2625cd", ETRI:"#2bb3a6", IITP:"#70b7f7", NIA:"#e59cbf", NIPA:"#f2a14a", KOFIC:"#8b5cf6"};
-const now = new Date(), NOW = now.getFullYear() + now.getMonth()/12;
 const Y0 = Math.min(...P.map(p => p.s)), Y1 = Math.max(...P.map(p => p.e)) + 1, YEARS = Y1 - Y0;
-const ongoing = p => p.e + 1 > NOW && p.s <= NOW;
-const upcoming = p => p.s > NOW;
 const period = p => p.s === p.e ? `${p.s}` : `${p.s} – ${p.e}`;
-const roleName = r => r === "PI" ? "Principal Investigator" : r === "Lead" ? "Project Lead" : "Participant";
 
-$("#sTotal").dataset.count = P.length;
-$("#sOngoing").dataset.count = P.filter(ongoing).length;
-$("#sLed").dataset.count = P.filter(p => p.r).length;
-$("#sAg").dataset.count = new Set(P.map(p => p.a)).size;
-
-const groups = [["Ongoing", P.filter(p => ongoing(p) || upcoming(p))], ["Completed", P.filter(p => !ongoing(p) && !upcoming(p))]];
+/* a group with no projects is left out */
+const groups = [["Ongoing", P.filter(p => !done(p))], ["Completed", P.filter(done)]];
 $("#list").innerHTML = groups.filter(([,l]) => l.length).map(([name, l]) => `
   <div class="p-group"><h2 class="reveal">${name} <small>${l.length}</small></h2>
     <div class="p-grid">${l.map((p,k) => `
@@ -71,14 +60,13 @@ $("#list").innerHTML = groups.filter(([,l]) => l.length).map(([name, l]) => `
         <span class="stripe" style="background:${AG_COLOR[p.a]}"></span>
         <span class="yr">${period(p)}</span>
         <h3>${esc(p.t)}</h3>
-        <div class="meta">${p.r?`<span class="badge">${roleName(p.r)}</span>`:""}<span class="badge gray">${esc(p.a)}</span>${ongoing(p)?'<span class="badge green">Ongoing</span>':""}</div>
+        <div class="meta"><span class="badge gray">${esc(p.a)}</span></div>
       </button>`).join("")}</div></div>`).join("");
 
 function openDetail(i){
   const p = P[i], dur = p.e - p.s + 1;
-  const status = ongoing(p) ? '<span class="badge green">Ongoing</span>' : upcoming(p) ? '<span class="badge">Upcoming</span>' : '<span class="badge gray">Completed</span>';
   const d = openDrawer(`
-    <div>${status}<span class="badge gray">${esc(p.a)}</span></div>
+    <div>${done(p) ? '<span class="badge gray">Completed</span>' : '<span class="badge green">Ongoing</span>'}<span class="badge gray">${esc(p.a)}</span></div>
     <h3 style="margin-top:12px">${esc(p.t)}</h3>
     <div style="margin-top:20px">
       <div class="d-span"><i style="left:${(p.s-Y0)/YEARS*100}%;width:${dur/YEARS*100}%;background:${AG_COLOR[p.a]}"></i></div>
@@ -86,7 +74,6 @@ function openDetail(i){
     </div>
     <dl class="d-kv" style="margin-top:20px">
       <div><dt>Period</dt><dd>${period(p)} · ${dur} yr${dur>1?"s":""}</dd></div>
-      <div><dt>Role</dt><dd>${roleName(p.r)}</dd></div>
       <div><dt>Funding</dt><dd>${esc(p.a)}<br><span style="font-weight:500;color:var(--sub);font-size:13px">${esc(LAB.agencies[p.a]||"")}</span></dd></div>
     </dl>
     <div class="btn-row" style="margin-top:24px">

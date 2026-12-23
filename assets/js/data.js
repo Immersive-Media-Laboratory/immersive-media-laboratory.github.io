@@ -39,7 +39,8 @@ window.LAB = {
     KOFIC:"Korean Film Council",
   },
 
-  /* s/e = start/end year (inclusive). r = "PI" | "Lead" | "" */
+  /* s/e = start/end year (inclusive). r = the director's role: "PI" | "Lead" | "".
+     Projects shows the lab's own (started 2024 or later), Home the ones running this year, Director every one with a role. */
   projects: [
     {s:2026,e:2028,a:"KOCCA",r:"PI",  t:"AI-based Free-viewpoint Video Generation Technology for Archiving and Preserving Traditional Cultural Performances as Multi-media Content"},
     {s:2025,e:2027,a:"NRF",  r:"PI",  t:"Real-time 4D Neural Network Training and Transmission for High-quality 4D Live Streaming"},

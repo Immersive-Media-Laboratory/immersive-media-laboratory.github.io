@@ -6,7 +6,7 @@
 index.html           Home
 research.html        Research (3D splat / streaming / 360° 인터랙티브 비주얼)
 director.html        Director
-projects.html        Projects (진행/완료 목록 + 상세 패널)
+projects.html        Projects (연구실 과제, 진행/완료 구분 + 상세 패널)
 publications.html    Publications (figure 목록 + 상세 패널)
 members.html         Members
 gallery.html         Gallery (폴더 단위 앨범 + 사진 보기 창)
@@ -24,7 +24,13 @@ assets/logo*.svg     로고
 
 ## 내용 수정
 `assets/js/data.js`만 고치면 돼요 (projects, publications, members, gallery 등).
-- 프로젝트: `s`/`e` 시작·종료 연도, `r`에 `"PI"`/`"Lead"`/`""`
+- 프로젝트: `projects`에 한 줄씩 추가 (예: `{s:2026, e:2028, a:"NRF", r:"PI", t:"과제명"},`)
+  - `s`/`e` 시작·종료 연도, `a` 지원 기관 약자, `t` 과제명, `r` 교수님 역할(`"PI"`/`"Lead"`/`""`)
+  - **Projects**: 연구실 과제(2024년 이후 시작)만 표시. 종료 연도가 지나면 Ongoing에서 Completed로 자동 이동하고, 해당 과제가 없는 구분은 숨김. 역할은 표시 안 함
+  - **Director**: 교수님 개인 이력. 시작 연도와 관계없이 `r`이 있는 과제를 모두 표시
+  - **Home**: 올해 진행 중인 과제 수와 위에서부터 3개
+  - 새 기관이면 `data.js`의 `agencies`에 정식 이름, `projects.html`의 `AG_COLOR`에 색을 추가
+  - 연구실 과제의 기준 연도는 `projects.html`의 `LAB_SINCE`
 - 논문: `k`는 `"j"`/`"c"`, `scope`는 `"intl"`(국제)/`"dom"`(국내), `area`는 Research 페이지 분류
   - `fig`: 목록에서 제목 왼쪽에 나오는 figure 경로 (예: `assets/photos/papers/2027wacv.png`). 4:3 박스에 꽉 차게 잘려서 표시, 비워두면 빈 박스
   - 논문을 누르면 상세 패널이 열림 (figure 원본 비율, 제목·저자·학회). 선택 입력: `abs`(초록), `links`(버튼, 예: `[{l:"Paper", u:"https://..."}, {l:"Code", u:"..."}]`)

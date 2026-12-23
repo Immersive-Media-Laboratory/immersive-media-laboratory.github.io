@@ -111,7 +111,7 @@ a.stat:hover .lbl::after{opacity:1}
       <span class="eyebrow reveal">IMM Lab in numbers</span>
       <h2 class="h2 reveal" data-d="1">Bridging research<br>and real-world impact.</h2>
       <div class="stats">
-        <a href="projects.html" class="stat reveal" data-d="1"><div class="num"><span data-count="16">0</span></div><div class="lbl">Research projects</div></a>
+        <a href="projects.html" class="stat reveal" data-d="1"><div class="num"><span data-count="0" id="nProjects">0</span></div><div class="lbl">Ongoing projects</div></a>
         <a href="publications.html" class="stat reveal" data-d="2"><div class="num"><span data-count="11">0</span></div><div class="lbl">Publications</div></a>
         <a href="publications.html" class="stat reveal" data-d="3"><div class="num"><span data-count="3">0</span></div><div class="lbl">TPAMI &amp; TOG papers</div></a>
         <a href="members.html" class="stat reveal" data-d="4"><div class="num"><span data-count="8">0</span></div><div class="lbl">Lab members</div></a>
@@ -196,9 +196,11 @@ $("#areas").innerHTML = LAB.areas.map((a,i) => `
     <span class="go">Learn more</span>
   </a>`).join("");
 
-/* ongoing projects (end year >= current year) */
+/* ongoing projects (running this year) */
 const NOW = new Date().getFullYear();
-$("#ongoing").innerHTML = LAB.projects.filter(p => p.e >= NOW).slice(0,3).map(p => `
+const ongoing = LAB.projects.filter(p => p.s <= NOW && p.e >= NOW);
+$("#nProjects").dataset.count = ongoing.length;
+$("#ongoing").innerHTML = ongoing.slice(0,3).map(p => `
   <a href="projects.html" class="mini reveal">
     <span class="yr">${p.s}${p.e!==p.s?` – ${p.e}`:""} · ${esc(p.a)}</span>
     <h4>${esc(p.t)}</h4>

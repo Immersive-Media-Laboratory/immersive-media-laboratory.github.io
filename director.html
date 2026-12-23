@@ -49,7 +49,7 @@
       <div>
         <div class="block reveal"><h3>Education</h3><div class="panel" style="background:var(--bg-2)"><ul class="tl" id="edu"></ul></div></div>
         <div class="block reveal"><h3>Work Experience</h3><div class="career" id="work"></div></div>
-        <div class="block reveal"><h3>Projects led as PI / Lead <a href="projects.html" class="more">All projects</a></h3><div class="proj-bars" id="led"></div></div>
+        <div class="block reveal"><h3>Projects led as PI / Lead</h3><div class="proj-bars" id="led"></div></div>
         <div class="block reveal"><h3>Selected Journal Papers <a href="publications.html" class="more">All publications</a></h3><div id="pubs"></div></div>
       </div>
     </div>
@@ -74,8 +74,8 @@ $("#card").innerHTML = `
 $("#edu").innerHTML = LAB.education.map(e => `<li><span class="yr">${esc(e.y)}</span><div><h4>${esc(e.t)}</h4><p>${esc(e.s)}</p></div></li>`).join("");
 $("#work").innerHTML = LAB.experience.map(e => `<div class="c-item${/Present/.test(e.y)?" now":""}"><div class="yr">${esc(e.y)}</div><h4>${esc(e.t)}</h4><p>${esc(e.s)}</p></div>`).join("");
 $("#led").innerHTML = LAB.projects.filter(p => p.r).map(p => `
-  <a href="projects.html" class="pb"><span class="yr">${p.s===p.e?p.s:`${p.s} – ${p.e}`}</span>
-  <div><h4>${esc(p.t)}</h4><span class="badge" style="margin-top:6px">${p.r==="PI"?"Principal Investigator":"Project Lead"}</span><span class="badge gray">${esc(p.a)}</span></div></a>`).join("");
+  <div class="pb"><span class="yr">${p.s===p.e?p.s:`${p.s} – ${p.e}`}</span>
+  <div><h4>${esc(p.t)}</h4><span class="badge" style="margin-top:6px">${p.r==="PI"?"Principal Investigator":"Project Lead"}</span><span class="badge gray">${esc(p.a)}</span></div></div>`).join("");
 $("#pubs").innerHTML = LAB.publications.filter(p => p.k === "j" && p.b && p.b.length > 1).map((p,i) => pubRow(p,"",i)).join("");
 </script>
 </body>
