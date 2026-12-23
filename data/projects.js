@@ -14,7 +14,7 @@
 
    어디에 나오나
      Projects   연구실 과제(LAB.labSince 이후 시작)만. 종료 연도가 지나면 Completed로 자동 이동
-     Director   교수님 개인 이력. 시작 연도와 관계없이 role이 있는 과제 전부
+     Director   교수님 개인 이력. 시작 연도와 관계없이 모든 과제 (role이 있으면 역할도 표시)
      Home       올해 진행 중인 과제 중 위에서 3개
    ============================================================ */
 LAB.labSince = 2024;
@@ -54,7 +54,7 @@ LAB.projects = [
   /* ---------- 2024년 이전 (Director 이력용) ---------- */
   {
     title: "Development of Universal Fashion Creation Platform Technology for Avatar Personality Expression",
-    titleKo: "",
+    titleKo: "아바타 개성표현을 위한 유니버설 패션 창작 플랫폼 기술개발",
     agency: "KOCCA",
     start: 2023,
     end: 2023,
@@ -62,7 +62,7 @@ LAB.projects = [
   },
   {
     title: "Status Recognition Data for Railroad Tracks and Insulator of Catenary Lines",
-    titleKo: "",
+    titleKo: "철도 선로 및 전차선 애자 상태 인식 데이터",
     agency: "NIA",
     start: 2022,
     end: 2022,
@@ -70,7 +70,7 @@ LAB.projects = [
   },
   {
     title: "Development of Multi-channel Content Production Platform using 5G for Remote Free-viewpoint Viewing",
-    titleKo: "",
+    titleKo: "5G 기반 실시간 자유 시점 원격 관람이 가능한 다채널 콘텐츠 제작 프로덕션 플랫폼 기술 개발",
     agency: "KOCCA",
     start: 2020,
     end: 2022,
@@ -78,21 +78,21 @@ LAB.projects = [
   },
   {
     title: "5G-based Real-time Live Performance Sharing Technology Development and Demonstration",
-    titleKo: "",
+    titleKo: "5G 기반 실시간 라이브 공연실황 공유 기술개발 및 실증",
     agency: "KOCCA",
     start: 2020,
     end: 2022,
   },
   {
     title: "Developing Augmented Reality Contents Platform based on Video Positioning Service",
-    titleKo: "",
+    titleKo: "컴퓨터비전 기반의 위치 측위 기술(VPS)을 이용한 실내외 AR 콘텐츠 플랫폼 개발",
     agency: "NIPA",
     start: 2020,
     end: 2021,
   },
   {
     title: "Advertising and Commerce Solution for VR/AR Content",
-    titleKo: "",
+    titleKo: "영상콘텐츠를 위한 공간기반 광고 및 커머스 솔루션 개발",
     agency: "KOCCA",
     start: 2018,
     end: 2019,
@@ -100,14 +100,14 @@ LAB.projects = [
   },
   {
     title: "The Construction of VRT (Virtual Reality Train) Media Platform based on Multi-projection Technology",
-    titleKo: "",
+    titleKo: "멀티프로젝션 기술 기반 VRT(Virtual Reality Train) 미디어 플랫폼 구축",
     agency: "NIPA",
     start: 2018,
     end: 2019,
   },
   {
     title: "Development of Web-based Production, Mastering, and Distribution Solution for High-quality VR Content with Cloud System Utilization",
-    titleKo: "",
+    titleKo: "클라우드 시스템을 활용한 고품질 VR 콘텐츠 웹기반 저작도구, 마스터링, 배포 솔루션 개발",
     agency: "IITP",
     start: 2017,
     end: 2019,
@@ -115,7 +115,7 @@ LAB.projects = [
   },
   {
     title: "Development of Multiple Viewing Platform to Utilizing VR Movie Contents",
-    titleKo: "",
+    titleKo: "360도 VR 영화콘텐츠의 활용을 위한 다면극장 등 다수 플랫폼 관람기술 개발",
     agency: "KOFIC",
     start: 2017,
     end: 2018,
@@ -123,21 +123,21 @@ LAB.projects = [
   },
   {
     title: "Development of a Multi-screen Movie Theatre System and Immersive Content",
-    titleKo: "",
+    titleKo: "대형 영상 상영관 기반 실감영상 및 상영 시스템 개발",
     agency: "IITP",
     start: 2016,
     end: 2017,
   },
   {
     title: "Real-time Revision & Interaction Technology Development for Curved Screen Content",
-    titleKo: "",
+    titleKo: "곡면 스크린형 콘텐츠 실시간 보정 및 인터랙션 기술 개발",
     agency: "IITP",
     start: 2015,
     end: 2016,
   },
   {
     title: "Auto-stereoscopic 3D Image Acquisition System and 3D Content Production Technology",
-    titleKo: "",
+    titleKo: "다중 카메라 기반 무안경식 다시점 3D 영상 획득 시스템 및 다시점 실감형 콘텐츠 제작 기술 개발",
     agency: "IITP",
     start: 2014,
     end: 2015,

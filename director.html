@@ -32,6 +32,7 @@
 .c-item h4{font-size:18px;font-weight:800;margin-top:2px}
 .c-item p{color:var(--sub);font-size:15px}
 .proj-bars{background:var(--bg-2);border-radius:var(--radius);padding:24px 28px}
+.proj-bars .badge.gray{background:#fff}
 .pb{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;align-items:center;border-bottom:1px solid var(--line)}
 .pb:last-child{border-bottom:0}
 .pb .yr{font-weight:700;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
@@ -50,7 +51,7 @@
       <div>
         <div class="block reveal"><h3 data-ko="학력">Education</h3><div class="panel" style="background:var(--bg-2)"><ul class="tl" id="edu"></ul></div></div>
         <div class="block reveal"><h3 data-ko="경력">Work Experience</h3><div class="career" id="work"></div></div>
-        <div class="block reveal"><h3 data-ko="책임 수행 과제">Projects led as PI / Lead</h3><div class="proj-bars" id="led"></div></div>
+        <div class="block reveal"><h3 data-ko="수행 과제">Projects</h3><div class="proj-bars" id="projects"></div></div>
         <div class="block reveal"><h3><span data-ko="주요 학술지 논문">Selected Journal Papers</span> <a href="publications.html" class="more" data-ko="전체 보기">All publications</a></h3><div id="pubs"></div></div>
       </div>
     </div>
@@ -79,9 +80,9 @@ $("#card").innerHTML = `
   </dl>`;
 $("#edu").innerHTML = LAB.education.map(e => `<li><span class="yr">${esc(tr(e,"degree"))}</span><div><h4>${esc(tr(e,"school"))}</h4><p>${esc(tr(e,"detail"))}</p></div></li>`).join("");
 $("#work").innerHTML = LAB.experience.map(e => `<div class="c-item${/Present/.test(e.period)?" now":""}"><div class="yr">${esc(KO ? e.period.replace("Present", "현재") : e.period)}</div><h4>${esc(tr(e,"place"))}</h4><p>${esc(tr(e,"role"))}</p></div>`).join("");
-$("#led").innerHTML = LAB.projects.filter(p => p.role).map(p => `
+$("#projects").innerHTML = LAB.projects.map(p => `
   <div class="pb"><span class="yr">${yearRange(p)}</span>
-  <div><h4>${esc(tr(p,"title"))}</h4><span class="badge" style="margin-top:6px">${p.role==="PI" ? T("Principal Investigator", "연구책임자") : T("Project Lead", "프로젝트 리드")}</span><span class="badge gray">${esc(p.agency)}</span></div></div>`).join("");
+  <div><h4>${esc(tr(p,"title"))}</h4>${p.role ? `<span class="badge" style="margin-top:6px">${p.role==="PI" ? T("Principal Investigator", "연구책임자") : T("Project Lead", "프로젝트 리드")}</span>` : ""}<span class="badge gray" style="margin-top:6px">${esc(p.agency)}</span></div></div>`).join("");
 $("#pubs").innerHTML = LAB.publications.filter(p => p.type === "journal" && p.badges && p.badges.length > 1).map((p,i) => pubRow(p,"",i)).join("");
 </script>
 </body>
