@@ -47,17 +47,9 @@ LAB.members = [
     email: "lhuso2|naver.com",
   },
   {
-    name: "Jaehwan Kim",
-    nameKo: "김재환",
-    position: "Undergraduate Researcher",
-    photo: "assets/photos/members/jhkim.jpg",
-    interests: ["3D Reconstruction", "Super-Resolution"],
-    email: "jonny0010|naver.com",
-  },
-  {
     name: "Youngjun Choi",
     nameKo: "최영준",
-    position: "Undergraduate Researcher",
+    position: "Master Student",
     photo: "assets/photos/members/yjchoi.jpg",
     interests: ["3D/4D Reconstruction"],
     email: "chldudwns2002|naver.com",
@@ -65,10 +57,18 @@ LAB.members = [
   {
     name: "Sangjun Jeong",
     nameKo: "정상준",
-    position: "Undergraduate Researcher",
+    position: "Master Student",
     photo: "assets/photos/members/sjjeong.jpg",
     interests: ["Super-Resolution", "Image Generation"],
     email: "2002sangjun|naver.com",
+  },
+  {
+    name: "Jaehwan Kim",
+    nameKo: "김재환",
+    position: "Undergraduate Researcher",
+    photo: "assets/photos/members/jhkim.jpg",
+    interests: ["3D Reconstruction", "Super-Resolution"],
+    email: "jonny0010|naver.com",
   },
   {
     name: "Heeseok Cho",
