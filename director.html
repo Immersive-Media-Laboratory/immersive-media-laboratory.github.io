@@ -72,7 +72,7 @@ const d = LAB.director;
 $("#card").innerHTML = `
   ${d.photo ? `<figure class="d-photo"><img src="${esc(d.photo)}" alt="${esc(tr(d,"name"))}" onerror="this.parentNode.remove()"></figure>` : ""}
   <h2>${esc(tr(d,"name"))}</h2>
-  <div class="role">${esc(tr(d,"title"))}<br>${esc(tr(d,"department"))}<br>${T("Director, Immersive Media Lab", "Immersive Media Lab 지도교수")}</div>
+  <div class="role">${esc(tr(d,"title"))}<br>${esc(tr(d,"department"))}<br>${T("Director, Immersive Media Lab.", "Immersive Media Lab. 지도교수")}</div>
   <dl>
     <div><dt>${T("Office", "연구실")}</dt><dd>${esc(tr(d,"office"))}</dd></div>
     <div><dt>${T("Tel.", "전화")}</dt><dd>${esc(d.tel)}</dd></div>

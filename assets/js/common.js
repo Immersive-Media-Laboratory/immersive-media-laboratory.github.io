@@ -77,7 +77,7 @@ const PAGES = [
   ["publications", T("Publications", "논문"),     "publications.html"],
   ["members",      T("Members", "구성원"),        "members.html"],
   ["gallery",      T("Gallery", "갤러리"),        "gallery.html"],
-  ["blog",         T("Blog", "블로그"),           "blog.html"],
+  //["blog",         T("Blog", "블로그"),           "blog.html"],
 ];
 
 /* ---------- chrome ---------- */
